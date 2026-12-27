@@ -11,6 +11,7 @@ export type Auswahl = {
   mitBeendet: boolean
   mitSeiten: boolean
   mitAktuellerSeite: boolean
+  mitNotizen: boolean
 }
 
 export type Aenderung = Partial<Pick<Buch, "status" | "bewertung" | "beendet" | "aktuelleSeite">>

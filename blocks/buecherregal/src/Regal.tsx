@@ -22,6 +22,7 @@ type Props = {
   aendern: (buch: Buch, aenderung: Aenderung) => Promise<string | null>
   linkOeffnen: (url: string) => Promise<string | null>
   inNotion: (buch: Buch) => void
+  schreiben: (buch: Buch, notizen: string) => Promise<string | null>
 }
 
 /** Was gerade vor dem Regal liegt. */
@@ -266,6 +267,7 @@ export function Regal(props: Props) {
           auswahl={auswahl}
           aendern={aendern}
           inNotion={props.inNotion}
+          schreiben={props.schreiben}
           fertig={weglegen}
         />
       )}

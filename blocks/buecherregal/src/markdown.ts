@@ -1,4 +1,4 @@
-/** Zerlegt den übertragenen Seitentext (Notion-Markdown) in Absätze, Listen, Zitate und so weiter. */
+/** Zerlegt Notizen, auch aus Notion kopiertes Markdown, in Absätze, Listen, Zitate und so weiter. */
 
 export type Knoten =
   | { art: "ueberschrift"; ebene: 1 | 2 | 3; text: string; kinder: Knoten[] }
@@ -15,6 +15,18 @@ export type Knoten =
 type Zeile = { tiefe: number; text: string }
 
 const tiefeVon = (zeile: string) => zeile.match(/^\t*/)![0].length
+
+/** Unterpunkte dürfen auch mit Leerzeichen eingerückt sein, üblich sind zwei bis vier je Ebene. */
+function mitTabs(text: string): string {
+  const EINGERUECKT = /^( {2,})(?=(?:[-*]|\d+\.) )/gm
+  const einheit = Math.min(4, ...[...text.matchAll(EINGERUECKT)].map((treffer) => treffer[1].length))
+  return text.replace(EINGERUECKT, (leer) => "\t".repeat(Math.round(leer.length / einheit)))
+}
+
+/** Nur Elemente aus Notions Export verschwinden. Andere spitze Klammern hat jemand so geschrieben. */
+const ELEMENTE =
+  "span|mention-[a-z-]+|br|u|callout|columns?|synced_block(?:_reference)?|details|summary|table|colgroup|col|tr|td|empty-block|database|data-source|page|image|video|audio|file|pdf|embed|bookmark|unknown|meeting-notes|notes|transcript|table_of_contents"
+const NUR_ELEMENT = new RegExp(`^</?(?:${ELEMENTE})(?:\\s[^>]*)?/?>$`)
 const attribut = (tag: string, name: string) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? ""
 
 /** Farben und Ähnliches am Zeilenende, etwa `{color="gray"}`. */
@@ -36,8 +48,7 @@ const VERWEISE: Record<string, string> = {
 }
 
 export function liesInhalt(markdown: string): Knoten[] {
-  const zeilen: Zeile[] = markdown
-    .replace(/\r/g, "")
+  const zeilen: Zeile[] = mitTabs(markdown.replace(/\r/g, ""))
     .split("\n")
     .map((zeile) => ({ tiefe: tiefeVon(zeile), text: zeile.replace(/^\t+/, "").trimEnd() }))
   let i = 0
@@ -78,7 +89,7 @@ export function liesInhalt(markdown: string): Knoten[] {
       return { art: "formel", text: formel.join("\n") }
     }
     if (/^<table\b/.test(text)) return tabelle()
-    if (/^<\/|^<empty-block/.test(text)) return null
+    if (/^<\/|^<empty-block/.test(text) && NUR_ELEMENT.test(text)) return null
 
     const tag = text.match(/^<([a-z]+)[a-z_-]*\b[^>]*>/)
     if (tag && /^<(callout|columns|column|synced_block|synced_block_reference|details)\b/.test(text)) {
@@ -100,7 +111,7 @@ export function liesInhalt(markdown: string): Knoten[] {
       return { art: "verweis", text: "Besprechungsnotizen" }
     }
     // Unbekannte Elemente nie als Code zeigen, sondern nur, was darin steht.
-    if (/^<[a-z][a-z_-]*(\s[^>]*)?\/?>$/.test(text) && !text.startsWith("<mention")) {
+    if (NUR_ELEMENT.test(text) && !text.startsWith("<mention")) {
       const inhalt = kinder()
       return inhalt.length > 0 ? { art: "gruppe", kinder: inhalt } : null
     }
@@ -155,8 +166,9 @@ export function liesInhalt(markdown: string): Knoten[] {
 
 export type Stueck = { text: string; stil?: "fett" | "kursiv" | "durch" | "code" | "verweis"; teile?: Stueck[] }
 
-const MUSTER =
-  /\\([\\*~`$[\]<>{}|^_#-])|`([^`]+)`|\*\*(.+?)\*\*(?!\*)|\*([^*\s](?:[^*]*[^*\s])?)\*|~~(.+?)~~|\$`([^`]+)`\$|\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)|<mention-[a-z-]+[^>]*?(?:\/>|>(.*?)<\/mention-[a-z-]+>)|<br\s*\/?>|<\/?[a-z][a-z_-]*(?:\s[^>]*)?\/?>/
+const MUSTER = new RegExp(
+  /\\([\\*~`$[\]<>{}|^_#-])|`([^`]+)`|\*\*(.+?)\*\*(?!\*)|\*([^*\s](?:[^*]*[^*\s])?)\*|~~(.+?)~~|\$`([^`]+)`\$|\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)|<mention-[a-z-]+[^>]*?(?:\/>|>(.*?)<\/mention-[a-z-]+>)|<br\s*\/?>/.source + `|</?(?:${ELEMENTE})(?:\\s[^>]*)?/?>`,
+)
 
 /** Zerlegt eine Zeile in fette, kursive und andere Stücke. */
 export function liesZeile(text: string): Stueck[] {

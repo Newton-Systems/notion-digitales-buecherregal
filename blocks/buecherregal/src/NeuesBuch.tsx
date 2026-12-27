@@ -21,6 +21,7 @@ const LEER: Buch = {
   aktuelleSeite: null,
   bearbeitet: "",
   coverUrl: null,
+  notizen: "",
 }
 
 /** Breite des kleinen Buchs auf schmalen Bildschirmen. Der Platz dafür steht bei .kopffelder in index.css. */

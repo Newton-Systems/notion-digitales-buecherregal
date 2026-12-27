@@ -1,5 +1,6 @@
 import {
   useCallback,
+  useDeferredValue,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -7,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
+import { flushSync } from "react-dom"
 import {
   Ablauf,
   SANFT,
@@ -23,22 +25,17 @@ import { Buchkoerper, buchmasse, useBuehne, uebernimmEingabe, useDialog, useMind
 import type { Buch } from "./buecher"
 import { Inhalt } from "./Inhalt"
 import { alsText, liesInhalt, type Knoten } from "./markdown"
-import { useSeitentext } from "./seitentext"
+import { GLIEDERUNG } from "./config"
+import { useNotizen } from "./notizen"
+import { Schreibseite } from "./Schreibseite"
 import { Karte, useKartenstand, type Aenderung, type Auswahl } from "./Karte"
-
-/** Was über den Text einer Notion-Seite bekannt ist. */
-export type Seitentext =
-  | { art: "laedt" }
-  | { art: "nicht_eingerichtet" }
-  | { art: "fehlt" }
-  | { art: "fehler"; meldung: string }
-  | { art: "da"; markdown: string }
 
 type Props = {
   buch: Buch
   bereich: Bereich
   auswahl: Auswahl
   aendern: (buch: Buch, aenderung: Aenderung) => Promise<string | null>
+  schreiben: (buch: Buch, notizen: string) => Promise<string | null>
   inNotion: (buch: Buch) => void
   /** Das Buch steht wieder im Regal. */
   fertig: () => void
@@ -63,7 +60,11 @@ function satzspiegel(masse: Buehnenmasse) {
 
 export function OffenesBuch(props: Props) {
   const { buch, bereich } = props
-  const text = useSeitentext(buch.id)
+  const notizen = useNotizen(buch, (text) => props.schreiben(buch, text))
+  const { text } = notizen
+  // Weicht Notion ab, muss die Person erst wählen, welche Fassung gilt.
+  const schreibt = notizen.schreibt || notizen.fremd !== null
+  const darfSchreiben = props.auswahl.mitNotizen && buch.notizen !== null
   const [buehne, masse] = useBuehne(bereich)
   useMindesthoehe(buehne, masse?.mindesthoehe)
   const teile = useRef<Buchteile>(null)
@@ -133,8 +134,9 @@ export function OffenesBuch(props: Props) {
 
   // --- Seiten ---
 
-  const markdown = text.art === "da" ? text.markdown : ""
-  const knoten = useMemo(() => liesInhalt(markdown), [markdown])
+  // Beim Tippen darf der Satz einen Moment hinterherhinken.
+  const gesetzt = useDeferredValue(text)
+  const knoten = useMemo(() => liesInhalt(gesetzt), [gesetzt])
   const satz = useMemo(() => (masse ? satzspiegel(masse) : null), [masse])
   const messung = useRef<HTMLDivElement>(null)
   const einzeln = masse?.einzeln ?? false
@@ -166,22 +168,58 @@ export function OffenesBuch(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [knoten, satz])
 
-  const hatText = text.art === "da" && knoten.length > 0
+  // --- Schreiben ---
+
+  const feld = useRef<HTMLTextAreaElement>(null)
+  const [marke, setMarke] = useState(text.length)
+  /** Der Text bis zur Schreibmarke, einmal eigens gesetzt: Seine letzte Seite ist die, an der man schreibt. */
+  const bisMarke = useDeferredValue(schreibt ? text.slice(0, zeilenendeNach(text, marke)) : null)
+  const markenmessung = useRef<HTMLDivElement>(null)
+  const [markenseite, setMarkenseite] = useState(0)
+  const knotenBisMarke = useMemo(() => (bisMarke === null ? null : liesInhalt(bisMarke)), [bisMarke])
+  useLayoutEffect(() => {
+    const spalten = markenmessung.current
+    if (!spalten || !satz) return
+    setMarkenseite(Math.max(0, Math.round((spalten.scrollWidth + ABSTAND) / (satz.breite + ABSTAND)) - 1))
+  }, [knotenBisMarke, satz])
+
+  const hatText = knoten.length > 0
   const seiten = hatText ? umbruch.seiten : 1
   // Zwei Seiten: Karte | 1, dann 2 | 3 … Eine Seite: Karte, dann 1, 2, 3 …
   const letzter = einzeln ? seiten : Math.ceil((seiten - 1) / 2)
   // Wird der Text kürzer, nicht hinter der letzten Seite stehen bleiben.
   const stand = Math.min(roherStand, letzter)
-  const blaettern = useBlaettern(stand, setStand, letzter, bereit, buehne, satz)
+  const blaettern = useBlaettern(stand, setStand, letzter, bereit && !schreibt, buehne, satz)
   const { blatt } = blaettern
   useEffect(() => {
     const ersteSeite = einzeln ? stand - 1 : 2 * stand - 1
     gelesen.current.anteil = stand === 0 || !hatText ? null : ersteSeite / seiten
   }, [stand, einzeln, seiten, hatText])
+  function beginne(neuerText?: string) {
+    if (blatt || !bereit) return
+    const ganz = neuerText ?? text
+    const { anteil } = gelesen.current
+    // Dort weiterschreiben, wo man gerade liest. Vorn und auf der letzten Seite: am Ende.
+    const hinten = anteil === null || stand === letzter
+    setMarke(neuerText ? zeilenendeNach(ganz, 0) + 1 : hinten ? ganz.length : zeilenendeNach(ganz, Math.round(anteil * ganz.length)))
+    // Sofort zeigen: Handys öffnen die Tastatur nur direkt beim Antippen.
+    flushSync(() => {
+      setVerzeichnis(false)
+      notizen.schreiben(true)
+      if (neuerText) notizen.tippe(neuerText)
+    })
+  }
+  function beende() {
+    // Erst entscheiden, welche Fassung gilt.
+    if (notizen.fremd !== null) return
+    notizen.schreiben(false)
+    setStand(text.trim() ? standZuSeite(Math.min(markenseite, seiten - 1)) : 0)
+    buehne.current?.focus({ preventScroll: true })
+  }
   const kartenstand = useKartenstand(buch, (a) => props.aendern(buch, a))
   useEffect(() => setVerzeichnis(false), [einzeln])
-  useDialog(buehne, () => (verzeichnis ? setVerzeichnis(false) : schliessen()), (e) => {
-    if ((e.target as HTMLElement).matches("input, select")) return
+  useDialog(buehne, () => (schreibt ? beende() : verzeichnis ? setVerzeichnis(false) : schliessen()), (e) => {
+    if ((e.target as HTMLElement).matches("input, select, textarea")) return
     if (e.key === "ArrowRight" || e.key === "PageDown") blaettern.gehe(1)
     else if (e.key === "ArrowLeft" || e.key === "PageUp") blaettern.gehe(-1)
     else return
@@ -193,7 +231,15 @@ export function OffenesBuch(props: Props) {
     if (nr === 0 && !hatText) {
       return (
         <Papier lage={seitenlage}>
-          <Hinweis text={text} oeffnen={() => props.inNotion(buch)} />
+          {schreibt ? null : (
+            <Hinweis
+              verbunden={props.auswahl.mitNotizen}
+              gesperrt={buch.notizen === null}
+              schreiben={() => beginne()}
+              gliedern={GLIEDERUNG && (() => beginne(GLIEDERUNG!.map((kapitel) => `# ${kapitel}\n\n`).join("\n")))}
+              oeffnen={() => props.inNotion(buch)}
+            />
+          )}
         </Papier>
       )
     }
@@ -214,10 +260,31 @@ export function OffenesBuch(props: Props) {
       <Karte buch={buch} auswahl={props.auswahl} stand={kartenstand} />
     </Papier>
   )
+  const schreibseite = (
+    <Papier lage="rechts">
+      {satz && (
+        <Schreibseite
+          feld={feld}
+          text={text}
+          start={marke}
+          schrift={satz.schrift}
+          zeile={satz.zeile}
+          stand={notizen.stand}
+          meldung={notizen.meldung}
+          fremd={notizen.fremd !== null}
+          tippe={(neu) => notizen.tippe(neu)}
+          marke={setMarke}
+          entscheide={(eigene) => notizen.entscheide(eigene)}
+          fertig={beende}
+        />
+      )}
+    </Papier>
+  )
+  // Geschrieben wird rechts, links erscheint der gesetzte Text. Auf dem Handy gibt es nur die rechte Seite.
   const links = (n: number) =>
-    einzeln ? <Papier lage="links" vorsatz /> : n === 0 ? karte("links") : seite(2 * n - 1, "links")
+    schreibt && !einzeln ? seite(Math.min(markenseite, seiten - 1), "links") : einzeln ? <Papier lage="links" vorsatz /> : n === 0 ? karte("links") : seite(2 * n - 1, "links")
   const rechts = (n: number) =>
-    einzeln ? (n === 0 ? karte("rechts") : seite(n - 1, "rechts")) : seite(2 * n, "rechts")
+    schreibt ? schreibseite : einzeln ? (n === 0 ? karte("rechts") : seite(n - 1, "rechts")) : seite(2 * n, "rechts")
 
   const vor = blatt && blatt.nach > blatt.von
   const linksUnten = blatt && !vor ? blatt.nach : (blatt?.von ?? stand)
@@ -280,8 +347,13 @@ export function OffenesBuch(props: Props) {
           </div>
           {/* Unsichtbar: misst den Umbruch und liefert Screenreadern den ganzen Text am Stück. */}
           {hatText && (
-            <div className="messung" style={{ width: satz.breite, height: satz.hoehe }}>
+            <div className="messung" aria-hidden={schreibt || undefined} style={{ width: satz.breite, height: satz.hoehe }}>
               <Spalten knoten={knoten} satz={satz} spalten={messung} />
+            </div>
+          )}
+          {knotenBisMarke && (
+            <div className="messung" aria-hidden style={{ width: satz.breite, height: satz.hoehe }}>
+              <Spalten knoten={knotenBisMarke} satz={satz} spalten={markenmessung} />
             </div>
           )}
           <div
@@ -290,7 +362,7 @@ export function OffenesBuch(props: Props) {
             inert={!bereit}
             style={{ left: masse.mitte.x, top: masse.mitte.y + masse.h / 2 + (einzeln || masse.flach ? 11 : 18) }}
           >
-            {letzter > 0 && (
+            {letzter > 0 && !schreibt && (
               <div className="blaetterer">
                 <button
                   type="button"
@@ -326,9 +398,28 @@ export function OffenesBuch(props: Props) {
                 </button>
               </div>
             )}
-            <button type="button" className="pille" aria-label="In Notion bearbeiten" onClick={() => props.inNotion(buch)}>
-              {einzeln ? "Notion" : "In Notion bearbeiten"}
-            </button>
+            {darfSchreiben &&
+              !schreibt &&
+              notizen.stand !== "fehler" &&
+              (einzeln ? (
+                <button type="button" className="rund" aria-label="Notizen schreiben" onClick={() => beginne()}>
+                  <Stift />
+                </button>
+              ) : (
+                <button type="button" className="pille" onClick={() => beginne()}>
+                  Schreiben
+                </button>
+              ))}
+            {!schreibt && notizen.stand === "fehler" && (
+              <button type="button" className="pille warnung" title={notizen.meldung} onClick={() => void notizen.sichern()}>
+                {einzeln ? "Speichern" : "Erneut speichern"}
+              </button>
+            )}
+            {!(einzeln && notizen.stand === "fehler") && (
+              <button type="button" className="pille inNotion" aria-label="In Notion öffnen" onClick={() => props.inNotion(buch)}>
+                {einzeln ? "Notion" : "In Notion öffnen"}
+              </button>
+            )}
             {einzeln ? (
               <button type="button" className="rund" aria-label="Zurück ins Regal" onClick={schliessen}>
                 <Kreuz />
@@ -352,7 +443,7 @@ export function OffenesBuch(props: Props) {
               schliessen={() => setVerzeichnis(false)}
             />
           )}
-          {!einzeln && hatText && bereit && umbruch.kapitel.length > 1 && (
+          {!einzeln && hatText && bereit && !schreibt && umbruch.kapitel.length > 1 && (
             <Register
               kapitel={umbruch.kapitel}
               masse={masse}
@@ -417,34 +508,56 @@ function Papier(props: {
   )
 }
 
-function Hinweis({ text, oeffnen }: { text: Seitentext; oeffnen: () => void }) {
-  if (text.art === "laedt") {
+/** Auf der ersten Seite, solange noch nichts darauf steht. */
+function Hinweis(props: {
+  verbunden: boolean
+  gesperrt: boolean
+  schreiben: () => void
+  gliedern: (() => void) | null
+  oeffnen: () => void
+}) {
+  if (!props.verbunden || props.gesperrt) {
     return (
-      <div className="blind" role="status" aria-label="Die Seiten werden geladen">
-        {[62, 96, 88, 93, 71, 0, 90, 97, 84, 46].map((b, i) => (
-          <i key={i} style={{ width: `${b}%` }} />
-        ))}
+      <div className="unbeschrieben">
+        <h2>{props.verbunden ? "Versiegelt" : "Noch ohne Stift"}</h2>
+        <p>
+          {props.verbunden
+            ? "Du darfst die Spalte mit den Notizen in dieser Datenbank nicht sehen."
+            : "Ordne in den Block-Einstellungen unter „Data access“ den Notizen eine Textspalte zu, dann kannst du hier schreiben."}
+        </p>
+        <button type="button" className="papierknopf" onClick={props.oeffnen}>
+          Seite in Notion öffnen
+        </button>
       </div>
     )
   }
-  const [titel, satz] =
-    text.art === "nicht_eingerichtet"
-      ? ["Noch ohne Text", "Verbinde in den Block-Einstellungen die Datenbank „Seiteninhalte“, dann steht hier der Inhalt deiner Notion-Seite."]
-      : text.art === "fehler"
-        ? ["Seiten klemmen", `Der Inhalt lässt sich nicht laden: ${text.meldung}`]
-        : text.art === "fehlt"
-          ? ["Frisch gedruckt", "Der Inhalt dieser Notion-Seite ist noch unterwegs und erscheint hier in ein paar Minuten."]
-          : ["Noch unbeschrieben", "Was du auf der Notion-Seite dieses Buchs notierst, steht später hier."]
   return (
     <div className="unbeschrieben">
-      <h2>{titel}</h2>
-      <p>{satz}</p>
-      <button type="button" className="papierknopf" onClick={oeffnen}>
-        Seite in Notion öffnen
+      <h2>Noch unbeschrieben</h2>
+      <p>Halte fest, was du aus diesem Buch mitnimmst.</p>
+      <button type="button" className="stempel" onClick={props.schreiben}>
+        Losschreiben
       </button>
+      {props.gliedern && (
+        <button type="button" className="papierknopf" onClick={props.gliedern}>
+          Mit Gliederung beginnen
+        </button>
+      )}
     </div>
   )
 }
+
+/** Ende der Zeile, in der `stelle` liegt. */
+function zeilenendeNach(text: string, stelle: number) {
+  const ende = text.indexOf("\n", stelle)
+  return ende < 0 ? text.length : ende
+}
+
+const Stift = () => (
+  <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden>
+    <path d="m2.5 13.5.7-3 7.6-7.6a1.2 1.2 0 0 1 1.7 0l.6.6a1.2 1.2 0 0 1 0 1.7l-7.6 7.6-3 .7Zm7-9.3 2.3 2.3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+  </svg>
+)
 
 export function Pfeil({ rechts = false }: { rechts?: boolean }) {
   return (
@@ -673,7 +786,7 @@ function useBlaettern(
     onPointerDown(e: React.PointerEvent) {
       if (e.pointerType === "mouse" || !bereit || !e.isPrimary) return
       const ziel = e.target as HTMLElement
-      if (ziel.closest("button, input, select")) return
+      if (ziel.closest("button, input, select, textarea")) return
       if (ziel.closest(".papier") && !ziel.closest(".karte, .unbeschrieben")) {
         tipp.current = { x: e.clientX, y: e.clientY, zeit: e.timeStamp }
       }

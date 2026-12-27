@@ -6,9 +6,10 @@ Hinweise für Coding-Agenten (Claude Code, Codex, Cursor und andere).
 
 Ein digitales Bücherregal als Notion Custom Block. Die React-Oberfläche liegt in
 `blocks/buecherregal/`, angemeldet wird der Block in `src/index.ts`. Er liest eine
-Bücher-Datenbank, legt neue Zeilen an und ändert den Lesestand. Aufgeschlagene Bücher zeigen den Text
-ihrer Notion-Seite. Den kann ein Block nicht selbst lesen, deshalb kopiert ihn ein Sync des Workers in
-eine eigene Datenbank (`src/seiteninhalte.ts`).
+Bücher-Datenbank, legt neue Zeilen an und ändert Lesestand und Notizen. Aufgeschlagene Bücher zeigen die
+Textspalte „Notizen“, geschrieben wird direkt im Buch. Der Worker liefert nur den Block aus: Es gibt keinen
+Sync, keinen API-Zugang und keine zweite Datenbank. Das soll so bleiben, damit andere den Block ohne
+technische Einrichtung nutzen können.
 
 Meist sollst du den Block **einrichten** oder **an eine vorhandene Datenbank anpassen**. Sprich mit
 der Person in ihrer Sprache und erkläre Fachbegriffe kurz.
@@ -30,8 +31,6 @@ Custom Blocks sind in der Beta. Verlass dich nicht auf dein Vorwissen, sondern l
 | `npm run check`                                                     | Typen und Build prüfen                         |
 | `ntn workers availability --json`                                   | Prüfen, ob der Workspace Custom Blocks erlaubt |
 | `ntn workers deploy --name buecherregal`                            | Erster Deploy. Spätere Deploys ohne `--name`   |
-| `ntn workers env set NAME=wert`                                     | Zugang und Datenbank für den Sync hinterlegen  |
-| `ntn workers sync trigger seiteninhalteAbgleichen`                  | Seiteninhalte sofort übertragen                |
 | `ntn workers customblocks make --key buecherregal --target <Seite>` | Block auf einer Seite einfügen                 |
 
 ## Dateien in `blocks/buecherregal/src/`
@@ -50,7 +49,9 @@ Custom Blocks sind in der Beta. Verlass dich nicht auf dein Vorwissen, sondern l
 | `OffenesBuch.tsx` | Aufgeschlagenes Buch: Seitenumbruch, Blättern, Fahnen |
 | `Karte.tsx` | Karte vorn im Buch mit dem Lesestand |
 | `NeuesBuch.tsx`, `Zettel.tsx` | Neues Buch mit Vorschau, Zettel am Regal |
-| `seitentext.ts`, `markdown.ts`, `Inhalt.tsx` | Seitentext holen, zerlegen und setzen |
+| `notizen.ts` | Notizen speichern, Fehler und gleichzeitige Änderungen in Notion |
+| `Schreibseite.tsx` | Seite zum Schreiben mit Knöpfen |
+| `markdown.ts`, `Inhalt.tsx` | Notizen zerlegen und setzen |
 
 ## Benötigte Daten
 
@@ -65,14 +66,10 @@ Custom Blocks sind in der Beta. Verlass dich nicht auf dein Vorwissen, sondern l
 | `books.pages` | Zahl | lesen, anlegen |
 | `books.currentPage` | Zahl | lesen, ändern |
 | `books.cover` | Dateien und Medien | lesen |
-| `contents.book` | Titel | lesen |
-| `contents.pageId` | Text, Seiten-ID ohne Bindestriche | lesen |
-| `contents.text` | Text, Markdown der Seite | lesen |
+| `books.notes` | Text, reiner Text mit Zeichen wie `# ` und `- ` | lesen, ändern |
 
-`contents` ist die Datenbank „Bücherregal: Seiteninhalte“. Der Deploy legt sie an, nur der Sync
-schreibt hinein. Der Sync braucht am Worker `NOTION_API_TOKEN` und `BUECHER_DATENBANK` (Link oder ID).
-Fehlt eines davon, tut er nichts. Den Zugang erstellt und hinterlegt die Person selbst. Lass ihn dir
-nie in den Chat schicken.
+Blöcke können den Text einer Notion-Seite nicht lesen, nur ihre Spalten. Vorhandene Seitennotizen kopiert
+der Prompt „Notizen übernehmen“ aus `PROMPTS.md` einmalig in die Spalte.
 
 Nutze vorhandene Datenbanken und Spalten der Person. Zugeordnet wird in den Block-Einstellungen unter
 **Data access** oder über die Notion API. Eine neue Spalte oder Datenbank legst du nur nach
@@ -100,8 +97,8 @@ Rückfrage an. Ist der Status in Notion vom Typ „Status“, genügt es, in `sr
 - Keine SVG-Filter auf großen Flächen, die Vorschau ruckelt sonst. Holz und Leinen sind deshalb
   gerasterte Bilder, ihre Quellen liegen in `assets/quelle/`.
 - `PERSPEKTIVE` in `bewegung.ts` muss zu `perspective` von `.raum` in `index.css` passen.
-- In die Datenbank der Seiteninhalte dürfen keine Bildadressen von Notion gelangen. Sie enthalten
-  Zugangsschlüssel. Dafür sorgt `bereinige` in `src/seiteninhalte.ts`.
+- Geschriebenes darf nie verloren gehen: nicht beim Zuklappen, nicht bei einem Fehler und nicht, wenn
+  jemand den Text gleichzeitig in Notion ändert. Das regelt `notizen.ts`.
 - Kein `<form>`: Notion blockiert das Absenden in Custom Blocks.
 - Keine fremden Coverbilder, Logos oder Schriften ohne passende Lizenz ins Repo legen.
 - Zustände für „lädt“, „nicht verbunden“, „kein Zugriff“, „leer“ und „Fehler“ erhalten.
@@ -109,7 +106,7 @@ Rückfrage an. Ist der Status in Notion vom Typ „Status“, genügt es, in `sr
 ## Vor dem Abschluss prüfen
 
 1. `npm run check` läuft ohne Fehler.
-2. In der Vorschau: suchen, filtern, Buch aufschlagen, blättern, Lesestand ändern, Buch hinzufügen,
+2. In der Vorschau: suchen, filtern, Buch aufschlagen, blättern, Notizen schreiben, Lesestand ändern, Buch hinzufügen,
    heller und dunkler Modus, nur mit der Tastatur.
    Dann alles noch einmal schmal, mit Touch: als Block mit 280 und 350 Pixeln, und in der Dev Shell
    unter **Layout > Page** mit 390 × 700 und quer mit 844 × 340. So öffnet die Notion-App den Block.

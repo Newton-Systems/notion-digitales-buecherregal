@@ -42,3 +42,6 @@ export const ZETTEL: { gruss: string; text: string; name: string; link?: { text:
   name: "Luis",
   link: { text: "Zur Buchliste", url: "https://newtonsystems.de/buchliste" },
 }
+
+/** Mit diesen Kapiteln beginnt ein leeres Buch auf Wunsch. `null` blendet den Knopf aus. */
+export const GLIEDERUNG: string[] | null = ["📖 Worum es geht", "💡 Was hängen bleibt", "📝 Zitate"]

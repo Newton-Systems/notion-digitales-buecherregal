@@ -15,10 +15,16 @@ import { buchAusNotion, type Buch } from "./buecher"
 import { ladeSchriften } from "./gestaltung"
 import type { Aenderung, Auswahl } from "./Karte"
 import type { Gespeichert, NeuesBuch } from "./NeuesBuch"
+import { useAbgleich, useLiegengebliebene } from "./notizen"
 import { Regal } from "./Regal"
 
 const quelle = NotionDataSource.fromKey("books")
 const abfrage = quelle.createQuery()
+
+/** Notion begrenzt die Länge eines einzelnen Textstücks, deshalb lange Texte aufteilen. */
+function inStuecken(text: string) {
+  return (text.match(/[^]{1,1900}(?![\uDC00-\uDFFF])/g) ?? []).map((plainText) => ({ plainText }))
+}
 
 /** Prüft, ob eine Datenbank verbunden ist, und sagt sonst, was zu tun ist. */
 export function App() {
@@ -58,6 +64,9 @@ function VerbundenesRegal({ datenbank }: { datenbank: AvailableDataSource }) {
     [ergebnis.items],
   )
 
+  useAbgleich(buecher)
+  const liegengeblieben = useLiegengebliebene()
+
   const inNotion = useCallback(async (buch: Buch) => {
     setFehler(null)
     const antwort = await openPage(quelle.page(buch.id), { mode: "side_peek" })
@@ -82,11 +91,12 @@ function VerbundenesRegal({ datenbank }: { datenbank: AvailableDataSource }) {
       mitBeendet: da("finished"),
       mitSeiten: da("pages"),
       mitAktuellerSeite: da("currentPage"),
+      mitNotizen: da("notes"),
     }
   }, [datenbank])
 
   /** Übersetzt Werte eines Buchs in Notion-Spalten. Nicht zugeordnete Spalten fallen weg. */
-  function spalten(werte: Partial<NeuesBuch & Aenderung>): NotionPagePropertyWrites {
+  function spalten(werte: Partial<NeuesBuch & Aenderung & { notizen: string }>): NotionPagePropertyWrites {
     const properties: NotionPagePropertyWrites = {}
     const setze = (key: string, wert: NotionPagePropertyWrite) => {
       if (datenbank.getPropertyByKey(key)) properties[key] = wert
@@ -114,6 +124,9 @@ function VerbundenesRegal({ datenbank }: { datenbank: AvailableDataSource }) {
     if (werte.aktuelleSeite !== undefined) {
       setze("currentPage", { type: "number", number: werte.aktuelleSeite })
     }
+    if (werte.notizen !== undefined) {
+      setze("notes", { type: "rich_text", richText: inStuecken(werte.notizen) })
+    }
     return properties
   }
 
@@ -135,6 +148,11 @@ function VerbundenesRegal({ datenbank }: { datenbank: AvailableDataSource }) {
     return antwort.status === "error" ? `Nicht gespeichert: ${antwort.error.message}` : null
   }
 
+  async function schreiben(buch: Buch, notizen: string): Promise<string | null> {
+    const antwort = await quelle.page(buch.id).updateByKey({ properties: spalten({ notizen }) })
+    return antwort.status === "error" ? antwort.error.message : null
+  }
+
   async function linkOeffnen(url: string): Promise<string | null> {
     const antwort = await openExternalUrl(url)
     if (antwort.status !== "error" || antwort.error.code === "user_decline") return null
@@ -153,12 +171,19 @@ function VerbundenesRegal({ datenbank }: { datenbank: AvailableDataSource }) {
         <p role="alert">Der Stand ist vielleicht veraltet: {ergebnis.error.message}</p>
       )}
       {fehler && <p role="alert">{fehler}</p>}
+      {liegengeblieben &&
+        liegengeblieben.split("\n").map((titel) => (
+          <p role="alert" key={titel}>
+            Deine Notizen zu „{titel}“ sind noch nicht gespeichert. Schlag das Buch wieder auf, dein Text ist noch da.
+          </p>
+        ))}
       <Regal
         buecher={buecher}
         unvollstaendig={ergebnis.hasMore}
         auswahl={auswahl}
         hinzufuegen={hinzufuegen}
         aendern={aendern}
+        schreiben={schreiben}
         linkOeffnen={linkOeffnen}
         inNotion={inNotion}
       />

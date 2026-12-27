@@ -1,37 +1,77 @@
 # Prompts
 
-Zum Kopieren in Claude Code, Codex, Cursor oder einen anderen Coding-Agenten. Ersetze vorher alles
-in `[eckigen Klammern]`.
+Ersetze vor dem Kopieren alles in `[eckigen Klammern]`. Die Prompts 1, 2 und 4 sind für die Notion-KI
+gedacht, die übrigen für Claude Code, Codex, Cursor oder einen anderen Coding-Agenten. Prompt 1 funktioniert
+in beiden.
 
 ## 1. Einrichten
 
+In Notion `/custom` tippen, **Custom block** wählen und diesen Prompt in den Chat der Notion-KI kopieren.
+Hast du schon eine Bücher-Datenbank, trag ihren Link in der ersten Zeile unter „Datenbank“ ein.
+
 ```text
-Richte den Notion Custom Block aus https://github.com/Newton-Systems/notion-digitales-buecherregal in
-meinem Workspace ein.
+Richte das digitale Bücherregal aus https://github.com/Newton-Systems/notion-digitales-buecherregal als
+funktionierenden Custom Block in meinem Workspace ein. Nimm den mitgelieferten Zielblock. Gibt es keinen,
+frag mich, auf welche Seite er soll. Sprich Deutsch mit mir und erkläre Fachbegriffe kurz.
 
-1. Prüfe, ob Node.js 24 oder neuer und die Notion CLI (ntn) installiert sind. Fehlt etwas, sag mir,
-   was du installieren willst, und warte auf mein Okay.
-2. Prüfe mit "ntn workers availability", ob mein Workspace Custom Blocks erlaubt. Wenn ich nicht
-   angemeldet bin, lass mich "ntn login" selbst ausführen. Wenn der Workspace nicht passt, hör auf
-   und erkläre mir, was fehlt.
-3. Lege das Projekt mit "ntn workers new buecherregal --template <Repo-Adresse>" an, installiere
-   die Abhängigkeiten und lies AGENTS.md.
-4. Führe "npm run check" aus und zeig mir den Block mit "npm run dev" mit Beispieldaten.
-5. Frag mich, welche Bücher-Datenbank und welche Notion-Seite ich nutzen will. Zeig mir, welche
-   meiner Spalten du wofür verwendest und welche fehlen. Wenn ich noch keine Datenbank habe, schlag
-   mir eine vor und lege sie erst nach meinem Okay an.
-6. Vergleiche meine Status und Bewertungen mit blocks/buecherregal/src/config.ts und passe die Datei
-   an.
-7. Veröffentliche den Block erst nach meinem Okay, füge ihn auf der Seite ein, verbinde die
-   Datenbank und gib mir den Link.
-8. Führe mich durch den Abschnitt „Seiteninhalte“ in der README, damit meine Notizen in den Büchern
-   stehen. Den Zugang erstelle und hinterlege ich selbst. Frag mich nicht danach, sondern gib mir nur
-   den Befehl. Verbinde danach die Datenbank „Bücherregal: Seiteninhalte“ mit dem Block.
+Code
+- Lies zuerst AGENTS.md im Repo. Übernimm Oberfläche, Bilder, Schriften und src/index.ts unverändert. Baue
+  nichts nach und ersetze den Block nicht durch eine Tabelle, eine Einbettung oder einen Entwurf.
+- Kommst du nicht an das Repo, hör auf und bitte mich um die ZIP-Datei.
+- Lege einen neuen Worker mit eigener Kennung an.
+- Der Block braucht keinen API-Zugang, keine Verbindung und keine Synchronisierung. Richte so etwas nicht
+  ein und frag mich nicht nach Schlüsseln.
 
-Ändere nichts an meiner Datenbank, ohne vorher zu fragen.
+Datenbank: [Link zu meiner Bücher-Datenbank oder „neu anlegen“]
+Lege sie auf derselben Seite unter dem Namen „Bücher“ an, wenn ich noch keine habe, mit genau diesen Spalten:
+- Titel: Titel
+- Autor: Text
+- Status: Auswahl mit Lese ich, Leseliste, Fertig, Abgebrochen
+- Beendet am: Datum
+- Buchart: Auswahl mit Roman, Sachbuch, Krimi, Lyrik, Biografie
+- Bewertung: Auswahl mit ⭐⭐⭐⭐⭐, ⭐⭐⭐⭐, ⭐⭐⭐, ⭐⭐, ⭐
+- Seitenzahl: Zahl
+- Aktuelle Seite: Zahl
+- Cover: Dateien und Medien
+- Notizen: Text
+Trag drei Beispielbücher ein: eins mit Status „Lese ich“, eins mit „Leseliste“ und eins mit „Fertig“ und
+Datum in „Beendet am“. Schreib bei einem in „Notizen“ einen kurzen Text mit einer Zeile „# Überschrift“ und
+zwei Zeilen „- Punkt“.
+Habe ich schon eine Datenbank, zeig mir, welche meiner Spalten du wofür nimmst und welche fehlen. Ergänze
+fehlende erst nach meinem Okay. Ändere und lösche keine vorhandenen Einträge.
+
+Verbinden und prüfen
+- Der Block schreibt in „Notizen“ reinen Text. Hat meine Textspalte schon Links oder Formatierungen, lege
+  eine neue Spalte „Notizen“ an, statt sie zu verwenden.
+- Verbinde den Schlüssel books mit der Datenbank und ordne alle Spalten zu: title, author, status, finished,
+  genre, rating, pages, currentPage, cover, notes (in der Reihenfolge der Liste oben).
+- Heißen meine Status oder Bewertungen anders, ergänze sie in blocks/buecherregal/src/config.ts.
+- Führe "npm run check" aus, veröffentliche den Block und prüfe, ob die Zuordnung angekommen ist.
+- Sag mir am Ende, was du wirklich geprüft hast und was ich noch tun muss. Gib mir die Links zum Block und
+  zur Datenbank.
 ```
 
-## 2. An meine Datenbank anpassen
+## 2. Notizen übernehmen
+
+Für die Notion-KI. Nur nötig, wenn du schon Notizen auf den Seiten deiner Bücher hast.
+
+```text
+Kopiere in meiner Bücher-Datenbank [Link] den Text jeder Buchseite in die Textspalte „Notizen“ derselben Zeile.
+
+1. Fehlt die Spalte „Notizen“ vom Typ Text, lege sie an.
+2. Übernimm den Text wörtlich. Kürze nichts, fasse nichts zusammen, verbessere nichts.
+3. Schreib ihn als reinen Text, eine Zeile je Absatz, und behalte die Form mit diesen Zeichen: „# “ für
+   Überschriften, „- “ für Listenpunkte, „1. “ für Nummern, „> “ für Zitate, „- [ ] “ und „- [x] “ für
+   Aufgaben. Rücke Unterpunkte je Ebene mit zwei Leerzeichen ein. Die Zeichen sollen in der Spalte sichtbar dastehen.
+4. Lass Bilder, Dateien und eingebettete Datenbanken weg.
+5. Überspringe leere Seiten und Zeilen, in denen schon Notizen stehen.
+6. Ändere nichts auf den Seiten selbst.
+
+Beginne mit einem Buch und zeig mir das Ergebnis. Mach erst nach meinem Okay weiter. Nenne mir am Ende die
+Bücher, bei denen etwas weggefallen ist.
+```
+
+## 3. An meine Datenbank anpassen
 
 ```text
 Lies AGENTS.md. Passe das Bücherregal an meine Datenbank an: [Link zur Datenbank].
@@ -45,7 +85,7 @@ nötigen Rechte an und führe am Ende "npm run check" aus. Zeig mir das Ergebnis
 bevor du etwas veröffentlichst.
 ```
 
-## 3. Cover ergänzen
+## 4. Cover ergänzen
 
 ```text
 Ergänze in meiner Bücher-Datenbank die fehlenden Cover: [Link zur Datenbank].
@@ -59,7 +99,7 @@ Ergänze in meiner Bücher-Datenbank die fehlenden Cover: [Link zur Datenbank].
    sie an. Überschreibe keine vorhandenen Cover.
 ```
 
-## 4. Aussehen ändern
+## 5. Aussehen ändern
 
 ```text
 Lies AGENTS.md. Ändere das Aussehen des Bücherregals so: [z. B. helles Eichenholz, andere Deko,
@@ -70,7 +110,7 @@ Motive.tsx, Deko in Deko.tsx. Nutze nur eigene Grafiken. Prüfe hellen und dunkl
 schmale Spalte von etwa 320 Pixeln. Die Funktion soll gleich bleiben.
 ```
 
-## 5. Den Zettel ändern
+## 6. Den Zettel ändern
 
 ```text
 Lies AGENTS.md. Am Regal klemmt ein kleiner Zettel. Darauf soll stehen: [Text, Name].
@@ -80,7 +120,7 @@ Der Link soll zu [Adresse] führen und so heißen: [Beschriftung]. [Oder: Entfer
 Freigabe weg.
 ```
 
-## 6. Fehler finden
+## 7. Fehler finden
 
 ```text
 Lies AGENTS.md. Beim Bücherregal passiert Folgendes: [Beschreibung, Fehlermeldung oder Screenshot].

@@ -22,6 +22,8 @@ export type Buch = {
   /** Letzte Änderung an der Notion-Seite, ISO oder leer. */
   bearbeitet: string
   coverUrl: string | null
+  /** Text im Buch, mit einfachen Zeichen wie „# “ und „- “ gegliedert. `null`: für diese Person gesperrt. */
+  notizen: string | null
 }
 
 export type Gruppe = { name: string; buecher: Buch[] }
@@ -62,6 +64,7 @@ export function buchAusNotion(id: string, data: NotionPageData): Buch {
     return wert?.type === "number" && !wert.restricted ? wert.number : null
   }
 
+  const notizen = data.getPropertyByKey("notes")
   const cover = data.getPropertyByKey("cover")
   const datei = cover?.type === "files" && !cover.restricted ? cover.files?.[0] : undefined
 
@@ -82,6 +85,7 @@ export function buchAusNotion(id: string, data: NotionPageData): Buch {
         : datei?.type === "external"
           ? datei.external.url
           : null,
+    notizen: notizen && "restricted" in notizen && notizen.restricted ? null : text("notes"),
   }
 }
 
@@ -133,7 +137,7 @@ export const KEIN_FILTER: Filter = { status: [], art: [], bewertung: [] }
 export function suche(buecher: Buch[], eingabe: string, filter: Filter): Buch[] {
   const woerter = klein(eingabe).split(/\s+/).filter(Boolean)
   return buecher.filter((buch) => {
-    const text = klein(`${buch.titel} ${buch.autor}`)
+    const text = klein(`${buch.titel} ${buch.autor} ${buch.notizen ?? ""}`)
     return (
       woerter.every((wort) => text.includes(wort)) &&
       (["status", "art", "bewertung"] as const).every(

@@ -100,6 +100,10 @@
     "currentPage": {
       "name": "Aktuelle Seite",
       "type": "number"
+    },
+    "notes": {
+      "name": "Notizen",
+      "type": "rich_text"
     }
   },
   "rows": [
@@ -110,7 +114,8 @@
       "status": "Lese ich",
       "genre": "Roman",
       "pages": 384,
-      "currentPage": 119
+      "currentPage": 119,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 20 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-02",
@@ -119,7 +124,8 @@
       "status": "Lese ich",
       "genre": "Roman",
       "pages": 512,
-      "currentPage": 61
+      "currentPage": 61,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 57 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-03",
@@ -128,7 +134,8 @@
       "status": "Lese ich",
       "genre": "Sachbuch",
       "pages": 208,
-      "currentPage": 133
+      "currentPage": 133,
+      "notes": "# 📖 Das Buch in drei Sätzen\n1. Lärm ist nicht das, was draußen passiert, sondern das, was wir hereinlassen.\n2. Ruhe entsteht durch **kleine, feste Gewohnheiten** und nicht durch große Vorsätze.\n3. Wer seinen Tag vom Ende her plant, muss morgens weniger entscheiden.\n\n# ❓ Warum ich es gelesen habe\nNach drei Umzügen in zwei Jahren war mein Kopf voller offener Listen. Eine Freundin hat mir das Buch mit den Worten in die Hand gedrückt: *„Lies es langsam.“* Das habe ich versucht.\n\n# 💡 Wichtigste Gedanken\n> Ruhig ist nicht, wer nichts zu tun hat. Ruhig ist, wer weiß, was heute nicht dran ist.\n- **Die Stundenregel:** Die erste Stunde des Tages gehört niemandem sonst.\n\t- kein Telefon im Schlafzimmer\n\t- ein Glas Wasser, ein Blatt Papier, ein Satz\n- **Drei offene Schleifen:** Mehr als drei angefangene Dinge kann niemand gut im Blick behalten.\n- **Der leere Stuhl:** In jeder Besprechung fragen, wer fehlt und wen das Ergebnis trifft.\n\n## Die vier Arten von Lärm\n<table header-row=\"true\">\n<tr>\n<td>**Art**</td>\n<td>**Woran ich ihn erkenne**</td>\n<td>**Was hilft**</td>\n</tr>\n<tr>\n<td>außen</td>\n<td>Ich lese denselben Satz dreimal.</td>\n<td>Ortswechsel</td>\n</tr>\n<tr>\n<td>innen</td>\n<td>Ich plane beim Zuhören.</td>\n<td>aufschreiben</td>\n</tr>\n<tr>\n<td>geliehen</td>\n<td>Ich ärgere mich für andere.</td>\n<td>nachfragen</td>\n</tr>\n</table>\n# 🧪 Was ich ausprobiere\n- [x] Benachrichtigungen bis zehn Uhr ausschalten\n- [x] sonntags die Woche auf einer Karte planen\n- [ ] einen Nachmittag im Monat ohne Termin\n- [ ] das Kapitel über Pausen noch einmal lesen\n<callout icon=\"☕\" color=\"yellow_bg\">\n\tKleine Probe: Wer eine Tasse Tee trinken kann, ohne dabei etwas anderes zu tun, ist schon ziemlich weit.\n</callout>\n# 📝 Notizen beim Lesen\nDas erste Kapitel braucht ein wenig, bis es in Fahrt kommt. Marquardt erzählt von einem Winter an der Küste, in dem der Strom ausfiel, und davon, wie das Dorf nach zwei Tagen leiser sprach. Ich mag, dass sie daraus keine Lehre macht, sondern es einfach stehen lässt.\nIm Mittelteil wird es praktischer. Am stärksten fand ich die Seiten über *angefangene Sätze*: Wer abends mitten im Satz aufhört, findet morgens leichter hinein. Das habe ich beim Schreiben ausprobiert, und es stimmt.\nWeniger überzeugt hat mich das Kapitel über Technik. Vieles davon klingt nach einer Zeit, in der man das Telefon noch in den Flur stellen konnte. Trotzdem bleibt ein guter Gedanke übrig: Nicht das Gerät ist laut, sondern die Erwartung, sofort zu antworten.\n---\nZum Weiterlesen: [Gute Fragen](https://example.com) von Nora Pfeil passt gut dazu.\n# 👋 Wem ich es empfehle\nAllen, die gerade zu viel gleichzeitig tragen. Und allen, die jemanden kennen, der nie zurückruft."
     },
     {
       "id": "buch-04",
@@ -146,7 +153,8 @@
       "status": "Lese ich",
       "genre": "Lyrik",
       "pages": 96,
-      "currentPage": 43
+      "currentPage": 43,
+      "notes": "# 📖 Worum es geht\nGedichte zum Aufschlagen, nicht zum Durchlesen.\n\n# 💡 Was hängen bleibt\n> Mein Lieblingsgedicht ist keine acht Zeilen lang und handelt von einem Fensterbrett.\n- Abends lesen, laut.\n- Seite 168 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-06",
@@ -155,7 +163,8 @@
       "status": "Lese ich",
       "genre": "Roman",
       "pages": 288,
-      "currentPage": 63
+      "currentPage": 63,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 25 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-07",
@@ -164,7 +173,8 @@
       "status": "Lese ich",
       "genre": "Sachbuch",
       "pages": 176,
-      "currentPage": 158
+      "currentPage": 158,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 62 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Sachbücher lesen."
     },
     {
       "id": "buch-08",
@@ -176,7 +186,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 420
+      "pages": 420,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 99 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-09",
@@ -188,7 +199,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 310
+      "pages": 310,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 136 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-10",
@@ -200,7 +212,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 260
+      "pages": 260,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 173 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-11",
@@ -212,7 +225,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐",
-      "pages": 352
+      "pages": 352,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 30 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Krimis lesen."
     },
     {
       "id": "buch-12",
@@ -224,7 +238,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 190
+      "pages": 190,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 67 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-13",
@@ -236,7 +251,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 275
+      "pages": 275,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 104 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-14",
@@ -248,7 +264,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 230
+      "pages": 230,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 141 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-15",
@@ -260,7 +277,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 480
+      "pages": 480,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 178 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-16",
@@ -272,7 +290,8 @@
       },
       "genre": "Lyrik",
       "rating": "⭐⭐⭐⭐",
-      "pages": 88
+      "pages": 88,
+      "notes": "# 📖 Worum es geht\nGedichte zum Aufschlagen, nicht zum Durchlesen.\n\n# 💡 Was hängen bleibt\n> Mein Lieblingsgedicht ist keine acht Zeilen lang und handelt von einem Fensterbrett.\n- Abends lesen, laut.\n- Seite 35 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-17",
@@ -284,7 +303,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 610
+      "pages": 610,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 72 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-18",
@@ -296,7 +316,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 240
+      "pages": 240,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 109 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-19",
@@ -308,7 +329,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐⭐",
-      "pages": 398
+      "pages": 398,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 146 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Krimis lesen."
     },
     {
       "id": "buch-20",
@@ -320,7 +342,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 344
+      "pages": 344,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 183 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-21",
@@ -332,7 +355,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 702
+      "pages": 702,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 40 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-22",
@@ -344,7 +368,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐",
-      "pages": 290
+      "pages": 290,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 77 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-23",
@@ -356,7 +381,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 450
+      "pages": 450,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 114 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-24",
@@ -368,7 +394,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 160
+      "pages": 160,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 151 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-25",
@@ -380,7 +407,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐",
-      "pages": 305
+      "pages": 305,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 188 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-26",
@@ -392,7 +420,8 @@
       },
       "genre": "Biografie",
       "rating": "⭐⭐⭐⭐",
-      "pages": 224
+      "pages": 224,
+      "notes": "# 📖 Worum es geht\nEin Leben in Momentaufnahmen, ohne Heldenlack.\n\n# 💡 Was hängen bleibt\n> Besonders die Jahre, in denen nichts gelang, sind genau beobachtet.\n- Danach wollte ich sofort Briefe schreiben.\n- Seite 45 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-27",
@@ -404,7 +433,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 198
+      "pages": 198,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 82 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-28",
@@ -416,7 +446,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 372
+      "pages": 372,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 119 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-29",
@@ -428,7 +459,8 @@
       },
       "genre": "Biografie",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 256
+      "pages": 256,
+      "notes": "# 📖 Worum es geht\nEin Leben in Momentaufnahmen, ohne Heldenlack.\n\n# 💡 Was hängen bleibt\n> Besonders die Jahre, in denen nichts gelang, sind genau beobachtet.\n- Danach wollte ich sofort Briefe schreiben.\n- Seite 156 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-30",
@@ -440,7 +472,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 318
+      "pages": 318,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 193 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-31",
@@ -452,7 +485,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 280
+      "pages": 280,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 50 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-32",
@@ -464,7 +498,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 540
+      "pages": 540,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 87 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-33",
@@ -476,7 +511,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 330
+      "pages": 330,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 124 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-34",
@@ -488,7 +524,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐⭐",
-      "pages": 410
+      "pages": 410,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 161 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-35",
@@ -500,7 +537,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 365
+      "pages": 365,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 198 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Sachbücher lesen."
     },
     {
       "id": "buch-36",
@@ -512,7 +550,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 215
+      "pages": 215,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 55 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-37",
@@ -524,7 +563,8 @@
       },
       "genre": "Biografie",
       "rating": "⭐⭐⭐⭐",
-      "pages": 390
+      "pages": 390,
+      "notes": "# 📖 Worum es geht\nEin Leben in Momentaufnahmen, ohne Heldenlack.\n\n# 💡 Was hängen bleibt\n> Besonders die Jahre, in denen nichts gelang, sind genau beobachtet.\n- Danach wollte ich sofort Briefe schreiben.\n- Seite 92 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-38",
@@ -536,7 +576,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 466
+      "pages": 466,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 129 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-39",
@@ -548,7 +589,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐",
-      "pages": 144
+      "pages": 144,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 166 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Sachbücher lesen."
     },
     {
       "id": "buch-40",
@@ -560,7 +602,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 298
+      "pages": 298,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 23 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-41",
@@ -572,7 +615,8 @@
       },
       "genre": "Lyrik",
       "rating": "⭐⭐⭐⭐",
-      "pages": 112
+      "pages": 112,
+      "notes": "# 📖 Worum es geht\nGedichte zum Aufschlagen, nicht zum Durchlesen.\n\n# 💡 Was hängen bleibt\n> Mein Lieblingsgedicht ist keine acht Zeilen lang und handelt von einem Fensterbrett.\n- Abends lesen, laut.\n- Seite 60 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-42",
@@ -584,7 +628,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐⭐",
-      "pages": 376
+      "pages": 376,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 97 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-43",
@@ -596,7 +641,8 @@
       },
       "genre": "Biografie",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 202
+      "pages": 202,
+      "notes": "# 📖 Worum es geht\nEin Leben in Momentaufnahmen, ohne Heldenlack.\n\n# 💡 Was hängen bleibt\n> Besonders die Jahre, in denen nichts gelang, sind genau beobachtet.\n- Danach wollte ich sofort Briefe schreiben.\n- Seite 134 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Biografien lesen."
     },
     {
       "id": "buch-44",
@@ -608,7 +654,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐",
-      "pages": 324
+      "pages": 324,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 171 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-45",
@@ -620,7 +667,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 408
+      "pages": 408,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 28 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-46",
@@ -632,7 +680,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐",
-      "pages": 520
+      "pages": 520,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 65 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-47",
@@ -644,7 +693,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 246
+      "pages": 246,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 102 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-48",
@@ -656,7 +706,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 268
+      "pages": 268,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 139 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-49",
@@ -668,7 +719,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 588
+      "pages": 588,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 176 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-50",
@@ -680,7 +732,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐",
-      "pages": 322
+      "pages": 322,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 33 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-51",
@@ -692,7 +745,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 188
+      "pages": 188,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 70 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Sachbücher lesen."
     },
     {
       "id": "buch-52",
@@ -704,7 +758,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐",
-      "pages": 256
+      "pages": 256,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 107 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-53",
@@ -716,7 +771,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐",
-      "pages": 134
+      "pages": 134,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 144 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-54",
@@ -728,7 +784,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 212
+      "pages": 212,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 181 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-55",
@@ -740,7 +797,8 @@
       },
       "genre": "Krimi",
       "rating": "⭐⭐⭐⭐",
-      "pages": 348
+      "pages": 348,
+      "notes": "# 📖 Worum es geht\nEin Fall, der mit einem falschen Fahrschein beginnt.\n\n# 💡 Was hängen bleibt\n> Die Auflösung habe ich nicht kommen sehen, obwohl alle Hinweise offen dalagen.\n- Der Kommissar trinkt zu viel Kaffee und hört gut zu. Gern mehr davon.\n- Seite 38 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Krimis lesen."
     },
     {
       "id": "buch-56",
@@ -752,7 +810,8 @@
       },
       "genre": "Roman",
       "rating": "⭐⭐⭐⭐⭐",
-      "pages": 405
+      "pages": 405,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 75 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-57",
@@ -764,7 +823,8 @@
       },
       "genre": "Lyrik",
       "rating": "⭐⭐⭐",
-      "pages": 76
+      "pages": 76,
+      "notes": "# 📖 Worum es geht\nGedichte zum Aufschlagen, nicht zum Durchlesen.\n\n# 💡 Was hängen bleibt\n> Mein Lieblingsgedicht ist keine acht Zeilen lang und handelt von einem Fensterbrett.\n- Abends lesen, laut.\n- Seite 112 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-58",
@@ -776,7 +836,8 @@
       },
       "genre": "Sachbuch",
       "rating": "⭐⭐⭐⭐",
-      "pages": 294
+      "pages": 294,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 149 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 6 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-59",
@@ -784,7 +845,8 @@
       "author": "Clara Rosenthal",
       "status": "Leseliste",
       "genre": "Roman",
-      "pages": 436
+      "pages": 436,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 186 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 7 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-60",
@@ -792,14 +854,16 @@
       "author": "Dr. Anton Lichtwer",
       "status": "Leseliste",
       "genre": "Sachbuch",
-      "pages": 350
+      "pages": 350,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 43 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 8 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-61",
       "title": "Der Mann mit dem Regenschirm",
       "author": "Henrik Aumann",
       "status": "Leseliste",
-      "genre": "Roman"
+      "genre": "Roman",
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 80 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 9 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-62",
@@ -807,7 +871,8 @@
       "author": "Rosa Mandel",
       "status": "Leseliste",
       "genre": "Roman",
-      "pages": 276
+      "pages": 276,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 117 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 10 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     },
     {
       "id": "buch-63",
@@ -815,14 +880,16 @@
       "author": "Oskar Venn",
       "status": "Leseliste",
       "genre": "Roman",
-      "pages": 624
+      "pages": 624,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 154 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 11 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die sonst keine Romane lesen."
     },
     {
       "id": "buch-64",
       "title": "Ein Stuhl für Zwei",
       "author": "Paul Eberling",
       "status": "Leseliste",
-      "genre": "Roman"
+      "genre": "Roman",
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 191 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 3 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die ein Geschenk suchen."
     },
     {
       "id": "buch-65",
@@ -830,7 +897,8 @@
       "author": "Jonas Feldhain",
       "status": "Abgebrochen",
       "genre": "Roman",
-      "pages": 1004
+      "pages": 1004,
+      "notes": "# 📖 Worum es geht\nEine Geschichte über das Weggehen und darüber, was in den Schubladen zurückbleibt.\n\n# 💡 Was hängen bleibt\n> Die Figuren reden wenig und sagen viel. Am besten sind die Stellen, an denen gar nichts passiert.\n- Das Ende habe ich zweimal gelesen, einmal schnell und einmal langsam.\n- Seite 48 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 4 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die gern unterwegs lesen."
     },
     {
       "id": "buch-66",
@@ -839,7 +907,8 @@
       "status": "Abgebrochen",
       "genre": "Sachbuch",
       "rating": "⭐",
-      "pages": 310
+      "pages": 310,
+      "notes": "# 📖 Worum es geht\nEin dichtes Buch mit vielen Beispielen aus dem Alltag.\n\n# 💡 Was hängen bleibt\n> Die Grundidee passt auf eine Karte, die Beispiele machen sie erst brauchbar.\n- Zwei Übungen sind geblieben: jeden Freitag aufräumen und jede Frage einmal umdrehen.\n- Seite 85 noch einmal lesen\n\n# 📝 Notizen\nGelesen auf dem Balkon, im Zug und einmal viel zu spät in der Nacht. Mit Bleistift sind 5 Stellen angestrichen.\n\n# 👋 Wem ich es empfehle\nAllen, die lange Sätze mögen."
     }
   ]
 }
