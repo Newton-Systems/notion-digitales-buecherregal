@@ -1,0 +1,845 @@
+{
+  "type": "worker",
+  "name": "Bücher",
+  "icon": "📚",
+  "schema": {
+    "title": {
+      "name": "Titel",
+      "type": "title"
+    },
+    "author": {
+      "name": "Autor",
+      "type": "rich_text"
+    },
+    "status": {
+      "name": "Status",
+      "type": "select",
+      "options": [
+        {
+          "id": "s0",
+          "name": "Lese ich"
+        },
+        {
+          "id": "s1",
+          "name": "Leseliste"
+        },
+        {
+          "id": "s2",
+          "name": "Fertig"
+        },
+        {
+          "id": "s3",
+          "name": "Abgebrochen"
+        }
+      ]
+    },
+    "finished": {
+      "name": "Beendet am",
+      "type": "date"
+    },
+    "genre": {
+      "name": "Buchart",
+      "type": "select",
+      "options": [
+        {
+          "id": "a0",
+          "name": "Roman"
+        },
+        {
+          "id": "a1",
+          "name": "Sachbuch"
+        },
+        {
+          "id": "a2",
+          "name": "Krimi"
+        },
+        {
+          "id": "a3",
+          "name": "Lyrik"
+        },
+        {
+          "id": "a4",
+          "name": "Biografie"
+        }
+      ]
+    },
+    "rating": {
+      "name": "Bewertung",
+      "type": "select",
+      "options": [
+        {
+          "id": "b5",
+          "name": "⭐⭐⭐⭐⭐"
+        },
+        {
+          "id": "b4",
+          "name": "⭐⭐⭐⭐"
+        },
+        {
+          "id": "b3",
+          "name": "⭐⭐⭐"
+        },
+        {
+          "id": "b2",
+          "name": "⭐⭐"
+        },
+        {
+          "id": "b1",
+          "name": "⭐"
+        }
+      ]
+    },
+    "pages": {
+      "name": "Seitenzahl",
+      "type": "number"
+    },
+    "cover": {
+      "name": "Cover",
+      "type": "files"
+    },
+    "currentPage": {
+      "name": "Aktuelle Seite",
+      "type": "number"
+    }
+  },
+  "rows": [
+    {
+      "id": "buch-01",
+      "title": "Das Archiv der leisen Orte",
+      "author": "Mira Halvorsen",
+      "status": "Lese ich",
+      "genre": "Roman",
+      "pages": 384,
+      "currentPage": 119
+    },
+    {
+      "id": "buch-02",
+      "title": "Die Kartografin von Nebelau",
+      "author": "Jonas Feldhain",
+      "status": "Lese ich",
+      "genre": "Roman",
+      "pages": 512,
+      "currentPage": 61
+    },
+    {
+      "id": "buch-03",
+      "title": "Ruhig bleiben: Eine Anleitung für laute Tage",
+      "author": "Dr. Leni Marquardt",
+      "status": "Lese ich",
+      "genre": "Sachbuch",
+      "pages": 208,
+      "currentPage": 133
+    },
+    {
+      "id": "buch-04",
+      "title": "Der letzte Fahrplan",
+      "author": "Tomke Brandis",
+      "status": "Lese ich",
+      "genre": "Krimi",
+      "pages": 336,
+      "currentPage": 268
+    },
+    {
+      "id": "buch-05",
+      "title": "Salz auf den Dächern",
+      "author": "Ada Winterfeld",
+      "status": "Lese ich",
+      "genre": "Lyrik",
+      "pages": 96,
+      "currentPage": 43
+    },
+    {
+      "id": "buch-06",
+      "title": "Zwölf Arten, einen Garten zu verlieren",
+      "author": "Paul Eberling",
+      "status": "Lese ich",
+      "genre": "Roman",
+      "pages": 288,
+      "currentPage": 63
+    },
+    {
+      "id": "buch-07",
+      "title": "Kleine Geschichte der Bleistifte",
+      "author": "Irma Sandvoss",
+      "status": "Lese ich",
+      "genre": "Sachbuch",
+      "pages": 176,
+      "currentPage": 158
+    },
+    {
+      "id": "buch-08",
+      "title": "Die Uhrmacherin",
+      "author": "Clara Rosenthal",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-12-03"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 420
+    },
+    {
+      "id": "buch-09",
+      "title": "Unter dem Glasdach",
+      "author": "Henrik Aumann",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-12-10"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 310
+    },
+    {
+      "id": "buch-10",
+      "title": "Tiefer Winter, heller Tag",
+      "author": "Mira Halvorsen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-11-17"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 260
+    },
+    {
+      "id": "buch-11",
+      "title": "Mord im Nachtzug",
+      "author": "Tomke Brandis",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-11-24"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐",
+      "pages": 352
+    },
+    {
+      "id": "buch-12",
+      "title": "Notizen aus der Backstube",
+      "author": "Elif Karaman",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-10-07"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 190
+    },
+    {
+      "id": "buch-13",
+      "title": "Was Bäume flüstern",
+      "author": "Dr. Anton Lichtwer",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-10-14"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 275
+    },
+    {
+      "id": "buch-14",
+      "title": "Der Papierfalter",
+      "author": "Yuki Tannert",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-09-21"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 230
+    },
+    {
+      "id": "buch-15",
+      "title": "Ein Koffer voller Gestern",
+      "author": "Rosa Mandel",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-09-04"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 480
+    },
+    {
+      "id": "buch-16",
+      "title": "Fragmente",
+      "author": "Ada Winterfeld",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-08-11"
+      },
+      "genre": "Lyrik",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 88
+    },
+    {
+      "id": "buch-17",
+      "title": "Das Gewicht der Wolken",
+      "author": "Jonas Feldhain",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-08-18"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 610
+    },
+    {
+      "id": "buch-18",
+      "title": "Konzentriert: Arbeiten ohne Lärm",
+      "author": "Nora Pfeil",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-07-25"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 240
+    },
+    {
+      "id": "buch-19",
+      "title": "Schwarzes Watt",
+      "author": "Fiete Loose",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-07-08"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 398
+    },
+    {
+      "id": "buch-20",
+      "title": "Die Teeverkäuferin",
+      "author": "Lin Moorbach",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-06-15"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 344
+    },
+    {
+      "id": "buch-21",
+      "title": "Lichtjahre entfernt",
+      "author": "Oskar Venn",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-06-22"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 702
+    },
+    {
+      "id": "buch-22",
+      "title": "Sieben Brücken",
+      "author": "Rosa Mandel",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-05-05"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐",
+      "pages": 290
+    },
+    {
+      "id": "buch-23",
+      "title": "Das Haus am Ende der Allee",
+      "author": "Clara Rosenthal",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-05-12"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 450
+    },
+    {
+      "id": "buch-24",
+      "title": "Gute Fragen",
+      "author": "Nora Pfeil",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-04-19"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 160
+    },
+    {
+      "id": "buch-25",
+      "title": "Hafenlicht",
+      "author": "Fiete Loose",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-04-26"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐",
+      "pages": 305
+    },
+    {
+      "id": "buch-26",
+      "title": "Mein Jahr als Leuchtturmwärter",
+      "author": "Enno Dirksen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-03-09"
+      },
+      "genre": "Biografie",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 224
+    },
+    {
+      "id": "buch-27",
+      "title": "Sommer in Tüten",
+      "author": "Paul Eberling",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-03-16"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 198
+    },
+    {
+      "id": "buch-28",
+      "title": "Der Klang von Kupfer",
+      "author": "Henrik Aumann",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-02-23"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 372
+    },
+    {
+      "id": "buch-29",
+      "title": "Notizbuch einer Botanikerin",
+      "author": "Irma Sandvoss",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-02-06"
+      },
+      "genre": "Biografie",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 256
+    },
+    {
+      "id": "buch-30",
+      "title": "Die Vermessung der Stille",
+      "author": "Dr. Leni Marquardt",
+      "status": "Fertig",
+      "finished": {
+        "start": "2026-01-13"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 318
+    },
+    {
+      "id": "buch-31",
+      "title": "Das blaue Zimmer",
+      "author": "Yuki Tannert",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-12-03"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 280
+    },
+    {
+      "id": "buch-32",
+      "title": "Kompass ohne Norden",
+      "author": "Oskar Venn",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-12-10"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 540
+    },
+    {
+      "id": "buch-33",
+      "title": "Der Bienenkönig",
+      "author": "Elif Karaman",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-11-17"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 330
+    },
+    {
+      "id": "buch-34",
+      "title": "Falsche Fährten",
+      "author": "Tomke Brandis",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-10-24"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 410
+    },
+    {
+      "id": "buch-35",
+      "title": "Atlas der vergessenen Wörter",
+      "author": "Irma Sandvoss",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-10-07"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 365
+    },
+    {
+      "id": "buch-36",
+      "title": "Regenzeit",
+      "author": "Lin Moorbach",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-09-14"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 215
+    },
+    {
+      "id": "buch-37",
+      "title": "Wer das Meer kennt",
+      "author": "Enno Dirksen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-08-21"
+      },
+      "genre": "Biografie",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 390
+    },
+    {
+      "id": "buch-38",
+      "title": "Die Orangerie",
+      "author": "Clara Rosenthal",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-08-04"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 466
+    },
+    {
+      "id": "buch-39",
+      "title": "Einfach anfangen",
+      "author": "Nora Pfeil",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-07-11"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐",
+      "pages": 144
+    },
+    {
+      "id": "buch-40",
+      "title": "Nachts im Planetarium",
+      "author": "Mira Halvorsen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-06-18"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 298
+    },
+    {
+      "id": "buch-41",
+      "title": "Mohn und Messing",
+      "author": "Ada Winterfeld",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-05-25"
+      },
+      "genre": "Lyrik",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 112
+    },
+    {
+      "id": "buch-42",
+      "title": "Das Schweigen der Deiche",
+      "author": "Fiete Loose",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-05-08"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 376
+    },
+    {
+      "id": "buch-43",
+      "title": "Großvaters Werkbank",
+      "author": "Paul Eberling",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-04-15"
+      },
+      "genre": "Biografie",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 202
+    },
+    {
+      "id": "buch-44",
+      "title": "Lindenstraße, vierter Stock",
+      "author": "Rosa Mandel",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-03-22"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐",
+      "pages": 324
+    },
+    {
+      "id": "buch-45",
+      "title": "Zeit ist ein Fluss",
+      "author": "Dr. Anton Lichtwer",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-03-05"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 408
+    },
+    {
+      "id": "buch-46",
+      "title": "Die Glasbläserin",
+      "author": "Henrik Aumann",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-02-12"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐",
+      "pages": 520
+    },
+    {
+      "id": "buch-47",
+      "title": "Tee mit Fremden",
+      "author": "Lin Moorbach",
+      "status": "Fertig",
+      "finished": {
+        "start": "2025-01-19"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 246
+    },
+    {
+      "id": "buch-48",
+      "title": "Morgen vielleicht",
+      "author": "Jonas Feldhain",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-12-03"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 268
+    },
+    {
+      "id": "buch-49",
+      "title": "Das Ende der Landkarte",
+      "author": "Oskar Venn",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-11-10"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 588
+    },
+    {
+      "id": "buch-50",
+      "title": "Tod im Gewächshaus",
+      "author": "Tomke Brandis",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-10-17"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐",
+      "pages": 322
+    },
+    {
+      "id": "buch-51",
+      "title": "Brot und Zeit",
+      "author": "Elif Karaman",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-09-24"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 188
+    },
+    {
+      "id": "buch-52",
+      "title": "Die stille Etage",
+      "author": "Yuki Tannert",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-08-07"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 256
+    },
+    {
+      "id": "buch-53",
+      "title": "Schiffe zeichnen",
+      "author": "Enno Dirksen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-07-14"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐",
+      "pages": 134
+    },
+    {
+      "id": "buch-54",
+      "title": "Hundert kleine Siege",
+      "author": "Nora Pfeil",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-06-21"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 212
+    },
+    {
+      "id": "buch-55",
+      "title": "Im Schatten der Mühle",
+      "author": "Fiete Loose",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-05-04"
+      },
+      "genre": "Krimi",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 348
+    },
+    {
+      "id": "buch-56",
+      "title": "Winterquartier",
+      "author": "Mira Halvorsen",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-04-11"
+      },
+      "genre": "Roman",
+      "rating": "⭐⭐⭐⭐⭐",
+      "pages": 405
+    },
+    {
+      "id": "buch-57",
+      "title": "Federleicht",
+      "author": "Ada Winterfeld",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-03-18"
+      },
+      "genre": "Lyrik",
+      "rating": "⭐⭐⭐",
+      "pages": 76
+    },
+    {
+      "id": "buch-58",
+      "title": "Vom Glück der Umwege",
+      "author": "Dr. Leni Marquardt",
+      "status": "Fertig",
+      "finished": {
+        "start": "2024-02-25"
+      },
+      "genre": "Sachbuch",
+      "rating": "⭐⭐⭐⭐",
+      "pages": 294
+    },
+    {
+      "id": "buch-59",
+      "title": "Die Insel der Uhren",
+      "author": "Clara Rosenthal",
+      "status": "Leseliste",
+      "genre": "Roman",
+      "pages": 436
+    },
+    {
+      "id": "buch-60",
+      "title": "Pilze, Moose, Wunder",
+      "author": "Dr. Anton Lichtwer",
+      "status": "Leseliste",
+      "genre": "Sachbuch",
+      "pages": 350
+    },
+    {
+      "id": "buch-61",
+      "title": "Der Mann mit dem Regenschirm",
+      "author": "Henrik Aumann",
+      "status": "Leseliste",
+      "genre": "Roman"
+    },
+    {
+      "id": "buch-62",
+      "title": "Alles auf Anfang",
+      "author": "Rosa Mandel",
+      "status": "Leseliste",
+      "genre": "Roman",
+      "pages": 276
+    },
+    {
+      "id": "buch-63",
+      "title": "Nordlicht-Protokolle",
+      "author": "Oskar Venn",
+      "status": "Leseliste",
+      "genre": "Roman",
+      "pages": 624
+    },
+    {
+      "id": "buch-64",
+      "title": "Ein Stuhl für Zwei",
+      "author": "Paul Eberling",
+      "status": "Leseliste",
+      "genre": "Roman"
+    },
+    {
+      "id": "buch-65",
+      "title": "Tausend Seiten Nebel",
+      "author": "Jonas Feldhain",
+      "status": "Abgebrochen",
+      "genre": "Roman",
+      "pages": 1004
+    },
+    {
+      "id": "buch-66",
+      "title": "Effizient bis zum Umfallen",
+      "author": "Bert Kolbe",
+      "status": "Abgebrochen",
+      "genre": "Sachbuch",
+      "rating": "⭐",
+      "pages": 310
+    }
+  ]
+}

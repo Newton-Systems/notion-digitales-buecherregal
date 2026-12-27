@@ -1,0 +1,1755 @@
+/*
+ * Oberfläche rund ums Regal: Notion-Design-Tokens, passt zu Hell, Dunkel und hohem Kontrast.
+ * Holz und Leinen sind fertige Bilder. Die Zeichnungen dazu liegen in assets/quelle: Als SVG mit
+ * Rauschfilter müsste der Browser sie bei jeder Bewegung neu berechnen, und es ruckelt.
+ * Regal und Bücher: eigene Farben, in beiden Modi gleich. Das Holz stellst du hier um.
+ */
+:root {
+  --holz: #4a2e1e;
+  --holz-dunkel: #24150d;
+  --holz-kante: #5d3b27;
+  --papier: #f2ead6;
+  --seite: #fbf6e9;
+  --druck: #2c2620;
+  --druck-hell: #7a6c5a;
+  --stempel: #a5322b;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+}
+
+#root {
+  box-sizing: border-box;
+  padding: var(--spacing-12);
+  color: var(--content-primary);
+  background: var(--bg-base);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-80, #2783de);
+  outline-offset: 2px;
+}
+
+/* --- Kopfzeile --- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8) var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+}
+
+h1 {
+  margin: 0;
+  font: 700 22px/1.2 "Playfair Display", serif;
+}
+
+.zahl,
+.hinweis {
+  color: var(--content-secondary);
+  font-size: 13px;
+}
+
+.werkzeuge {
+  display: flex;
+  flex: 1 1 260px;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}
+
+input,
+select,
+.pille,
+.chip {
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--bg-muted);
+  font-size: 14px;
+}
+
+.werkzeuge input {
+  flex: 0 1 220px;
+  min-width: 60px;
+}
+
+input::placeholder {
+  color: var(--content-secondary);
+  opacity: 1;
+}
+
+.pille,
+.chip {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pille:hover:enabled,
+.chip:hover,
+.pille[aria-expanded="true"] {
+  border-color: var(--border-primary);
+}
+
+.mehr {
+  display: block;
+  margin: var(--spacing-12) auto 0;
+}
+
+.feld {
+  display: grid;
+  gap: var(--spacing-8);
+  justify-items: start;
+  margin-bottom: var(--spacing-12);
+  padding: var(--spacing-12);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-12);
+}
+
+.feld p {
+  margin: 0;
+}
+
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.reihenname {
+  min-width: 80px;
+  color: var(--content-secondary);
+}
+
+.chip {
+  min-height: 28px;
+  padding: 0 11px;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--content-primary);
+  color: var(--bg-base);
+}
+
+/* --- Regal --- */
+
+main {
+  position: relative;
+}
+
+.regal {
+  position: relative;
+  padding: 14px 12px 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, #0006, #fff2 3px, transparent 10px calc(100% - 10px), #fff1 calc(100% - 3px), #0007),
+    url("./assets/holz.webp") 0 0 / 900px 360px,
+    var(--holz);
+  box-shadow: 0 10px 26px -8px #0007;
+}
+
+.innen {
+  overflow: hidden;
+  background: var(--holz-dunkel);
+}
+
+.boden {
+  --brett: 17px;
+  position: relative;
+  height: calc(159px * var(--s, 1) + var(--brett));
+  background:
+    linear-gradient(#000b, #0004 22px, transparent 60px, transparent 65%, #0006),
+    linear-gradient(90deg, #0008, transparent 26px calc(100% - 26px), #0008),
+    url("./assets/holz.webp") 0 0 / 900px 360px,
+    #4a3020;
+}
+
+.boden:nth-child(even) {
+  background-position: 0 0, 0 0, -430px -140px, 0 0;
+}
+
+/* Brett: helle Oberkante, Holzfront, Schatten nach unten */
+.boden::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--brett);
+  background:
+    linear-gradient(#ffdcae55, transparent 2px, transparent 60%, #0008),
+    url("./assets/holz.webp") -200px -60px / 900px 360px,
+    var(--holz-kante);
+  box-shadow: 0 -5px 9px -3px #0009;
+}
+
+.bahn {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 var(--brett);
+  display: flex;
+  align-items: flex-end;
+  gap: 42px;
+  padding: 0 6px;
+}
+
+.bahn-wischt {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.bahn-wischt > .abteil {
+  padding-right: 14px;
+}
+
+.bahn-wischt ~ .schild {
+  z-index: 1;
+  bottom: 1px;
+  left: 6px;
+}
+
+/* Schatten am Rand: Hier geht es weiter. Mit der Maus erscheint ein Pfeil zum Klicken. */
+.bahnrand {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto var(--brett);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+  border: 0;
+  color: #fff2dc;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.bahnrand-links {
+  left: 0;
+  background: linear-gradient(90deg, #120a05d9, transparent);
+}
+
+.bahnrand-rechts {
+  right: 0;
+  background: linear-gradient(270deg, #120a05d9, transparent);
+}
+
+.bahnrand[data-an="true"] {
+  opacity: 1;
+}
+
+.bahnrand svg {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .bahnrand[data-an="true"] {
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .bahnrand svg {
+    opacity: 1;
+  }
+}
+
+.abteil {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+}
+
+.schild {
+  position: absolute;
+  bottom: calc(var(--brett) * -1 + 1px);
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 82px;
+  height: 15px;
+  padding: 0 9px;
+  border: 1px solid #a9854a;
+  border-radius: 1px;
+  background: linear-gradient(#f8efd9, #dccba5);
+  box-shadow: 0 1px 3px #0009, inset 0 0 0 1px #fff6;
+  color: #33261a;
+  font: 600 10.5px/13px "EB Garamond", serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.schild b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deko {
+  position: absolute;
+  right: 22px;
+  bottom: var(--brett);
+  filter: drop-shadow(4px 2px 4px #0009);
+}
+
+.deko + .deko {
+  right: 122px;
+}
+
+.leer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding-bottom: var(--brett);
+  color: #f3e6cd;
+}
+
+/* --- Bücher --- */
+
+.buch {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--stoff);
+  color: var(--tinte);
+  cursor: pointer;
+  transition: translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.buch:focus-visible {
+  z-index: 3;
+  translate: 0 -7px;
+}
+
+/* Nur mit Maus: Auf dem Touchscreen bliebe das Buch nach dem Antippen herausgezogen. */
+@media (hover: hover) {
+  .buch:hover {
+    z-index: 3;
+    translate: 0 -7px;
+  }
+}
+
+.satz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* Vor Stapeln und Covern bleibt Luft, passend zu ABSTAND in aufstellung.ts */
+.stapel:not(:first-child),
+.cover:not(:first-child),
+.cover + .ruecken {
+  margin-left: 14px;
+}
+
+/* Rücken: Wölbung aus Licht und Schatten über dem Leinen */
+.ruecken {
+  overflow: hidden;
+  border-radius: 3px 3px 1px 1px;
+  background-image: url("./assets/leinen.webp");
+  background-size: 120px 120px;
+  box-shadow: 2px 0 5px #0007;
+}
+
+.ruecken::after,
+.liegend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0009, #0002 9%, #fff4 24%, #fff1 45%, #0001 65%, #0005 90%, #000a);
+}
+
+.ruecken > span {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ruecken .satz {
+  writing-mode: vertical-rl;
+}
+
+.ruecken .titelfeld {
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 4px 0;
+}
+
+.ruecken .name {
+  opacity: 0.85;
+}
+
+.ruecken-schlicht .kopf {
+  border-bottom: 1px solid var(--akzent);
+}
+
+.ruecken-schild .titelfeld {
+  margin: 4px 2px;
+  border: 1px solid var(--auf-akzent);
+  outline: 1px solid var(--akzent);
+  outline-offset: 0;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.ruecken-zweifarbig .kopf {
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.ruecken-linien .kopf,
+.ruecken-linien .fuss {
+  border-block: 3px double var(--akzent);
+}
+
+.ruecken-buende .kopf,
+.ruecken-buende .fuss {
+  color: var(--akzent);
+  box-shadow: 0 0 0 1px var(--akzent), 0 0 0 3px #0004, 0 0 0 4px var(--akzent);
+}
+
+.liegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0 8px;
+  border-radius: 2px;
+  background-image: url("./assets/leinen.webp");
+  background-size: 120px 120px;
+  box-shadow: 0 2px 4px #0008;
+}
+
+.liegend::after {
+  background: linear-gradient(#0004, #fff4 18%, #fff1 45%, #0003 75%, #000a);
+}
+
+.liegend .titelfeld {
+  flex: 1;
+}
+
+.liegend .name {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+}
+
+.liegend-schild .name,
+.liegend-zweifarbig .name {
+  margin-right: -8px;
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.liegend-buende,
+.liegend-linien {
+  border-inline: 3px double var(--akzent);
+}
+
+.liegend:hover,
+.liegend:focus-visible {
+  translate: 6px 0;
+}
+
+.stapel {
+  flex: none;
+}
+
+/* Cover: Deckel, Buchschnitt rechts, Falz links */
+.cover {
+  background: none;
+  filter: drop-shadow(4px 3px 4px #0008);
+}
+
+.schnitt {
+  position: absolute;
+  inset: 3px 0 2px 60%;
+  border-radius: 0 1px 1px 0;
+  background: repeating-linear-gradient(90deg, #fffaf0 0 1px, #cfc3a8 1px 2px);
+}
+
+.deckel {
+  position: absolute;
+  inset: 0 4px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 2px 3px 3px 2px;
+  background: url("./assets/leinen.webp") 0 0 / 120px 120px, var(--stoff);
+  color: var(--tinte);
+}
+
+.deckel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0004, #fff3 2%, #fff1 4%, #0004 6%, #fff2 8%, transparent 22%, transparent 80%, #0002);
+}
+
+.deckel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motiv {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+}
+
+.coverfeld {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 4px 0 8px;
+}
+
+.deckel-lesezeichen .coverfeld {
+  padding-top: 22px;
+}
+
+.deckel-rahmen .coverfeld {
+  position: absolute;
+  inset: 8px 7px 8px 12px;
+  justify-content: space-evenly;
+  padding: 0;
+  border: 1px solid var(--akzent);
+  outline: 1px solid var(--akzent);
+  outline-offset: -4px;
+}
+
+.deckel-etikett {
+  justify-content: space-between;
+  color: var(--akzent);
+}
+
+.deckel-etikett .coverfeld {
+  width: calc(100% - 22px);
+  box-sizing: border-box;
+  margin: 18px 0 0 6px;
+  padding: 8px 2px;
+  border: 1px solid #0003;
+  background: var(--papier);
+  box-shadow: 0 0 0 2px var(--papier), 0 1px 3px 2px #0004;
+  color: #2d2620;
+}
+
+.deckel-etikett .signet {
+  margin-bottom: 22px;
+}
+
+.lesezeichen {
+  position: absolute;
+  top: -2px;
+  right: 9px;
+  width: 7px;
+  height: 22px;
+  background: linear-gradient(90deg, #8e1c22, #d5414a 50%, #a3242b);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+
+/* --- Infokarte --- */
+
+.info {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-base);
+  box-shadow: 0 6px 20px #0005;
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+  translate: -50% -100%;
+}
+
+.info-unten {
+  translate: -50% 0;
+}
+
+.info small {
+  color: var(--content-secondary);
+}
+
+/* --- Zettel am Regal --- */
+
+.zettelchen {
+  position: absolute;
+  z-index: 2;
+  right: 38px;
+  bottom: -5px;
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(178deg, transparent 48%, #0002 50%, transparent 56%),
+    linear-gradient(100deg, #fffbe9, #efe2b8);
+  box-shadow: 1px 2px 4px #0008;
+  clip-path: polygon(0 0, 100% 4%, 98% 100%, 82% 96%, 3% 100%);
+  rotate: -5deg;
+  transform-origin: 50% 0;
+  cursor: pointer;
+  transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), translate 0.25s ease-out;
+}
+
+.zettelchen:hover,
+.zettelchen:focus-visible {
+  rotate: 4deg;
+  translate: 0 3px;
+}
+
+/* --- Bühne: alles, was vor dem Regal liegt --- */
+
+.buehne {
+  position: absolute;
+  z-index: 20;
+  inset: calc(var(--spacing-12) * -1);
+  overflow: clip;
+  outline: none;
+  color: var(--druck);
+  font-family: "EB Garamond", serif;
+}
+
+.schleier {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #1a0f08c4, #0f0804ec);
+}
+
+.wischflaeche {
+  touch-action: pan-y;
+}
+
+.raum {
+  position: absolute;
+  width: 0;
+  height: 0;
+  /* wie PERSPEKTIVE in bewegung.ts */
+  perspective: 2400px;
+  perspective-origin: 0 0;
+}
+
+.zug,
+.lage,
+.dreh,
+.vorderdeckel,
+.blatt {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.zug,
+.lage,
+.dreh {
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.lage {
+  will-change: transform;
+}
+
+/* Beide Buchdeckel in der Farbe des Buchs, damit der Einband rundum passt. */
+.rueckseite,
+.deckel-innen {
+  border-radius: 2px 5px 5px 2px;
+  background: url("./assets/leinen.webp") 0 0 / 120px 120px, var(--stoff);
+}
+
+.rueckseite {
+  position: absolute;
+  left: 0;
+  transform: translateZ(-4px);
+  box-shadow: 0 18px 40px #000a;
+}
+
+.grosser-ruecken {
+  position: absolute;
+  overflow: hidden;
+  transform: rotateY(-90deg);
+  transform-origin: 100% 50%;
+  backface-visibility: hidden;
+}
+
+.grosser-ruecken > div,
+.deckel-aussen > div {
+  transform-origin: 0 0;
+}
+
+.grosser-ruecken .buch,
+.deckel-aussen .buch {
+  cursor: inherit;
+}
+
+.buchblock,
+.blatt {
+  position: absolute;
+  left: 0;
+}
+
+/* Blätterkante: mehrere Lagen Papier unter der obersten Seite */
+.buchblock {
+  transform: translateZ(-1px);
+  border-radius: 0 3px 3px 0;
+  box-shadow: 1px 0 #d9cdb0, 2px 0 #fbf5e4, 3px 0 #cfc3a6, 4px 1px #f3ebd6;
+}
+
+.vorderdeckel {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.deckel-aussen,
+.deckel-innen,
+.blatt-vorn,
+.blatt-hinten {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.deckel-aussen .deckel {
+  inset: 0;
+}
+
+.deckel-innen {
+  transform: rotateY(180deg);
+  border-radius: 5px 2px 2px 5px;
+  box-shadow: 0 18px 40px #0006;
+}
+
+/* Die linke Seite liegt auf der Innenseite des Deckels. */
+.deckel-innen > .papier {
+  inset: 7px 0 7px 7px;
+  box-shadow: -1px 0 #d9cdb0, -2px 0 #fbf5e4, -3px 0 #cfc3a6;
+}
+
+.deckel-innen > .vorsatz {
+  box-shadow: none;
+}
+
+.blatt {
+  transform-origin: 0 50%;
+}
+
+.blatt-hinten {
+  transform: rotateY(180deg);
+}
+
+.blattschatten {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, #0003, #fff3 30%, #0000 55%, #0004);
+}
+
+.blatt-hinten .blattschatten {
+  background: linear-gradient(270deg, #0004, #0000 40%, #0005);
+}
+
+/* --- Papier und Satz --- */
+
+.papier {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--seite);
+}
+
+.papier::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.papier-rechts {
+  border-radius: 0 3px 3px 0;
+}
+
+.papier-rechts::after {
+  background: linear-gradient(90deg, #5a40205c, #5a402014 5%, transparent 14%, transparent 92%, #5a402012);
+}
+
+.papier-links {
+  border-radius: 3px 0 0 3px;
+}
+
+.papier-links::after {
+  background: linear-gradient(270deg, #5a402052, #5a402014 5%, transparent 14%, transparent 92%, #5a402012);
+}
+
+.vorsatz {
+  background:
+    radial-gradient(circle at 50% 50%, var(--akzent) 1.3px, transparent 1.8px) 0 0 / 22px 22px,
+    radial-gradient(circle at 50% 50%, var(--akzent) 1.3px, transparent 1.8px) 11px 11px / 22px 22px,
+    var(--stoff);
+}
+
+.satzspiegel {
+  position: absolute;
+  overflow: hidden;
+}
+
+.seitenzahl {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  color: var(--druck-hell);
+  font-size: 13px;
+  text-align: center;
+}
+
+.messung {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.spalten {
+  column-fill: auto;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-align: left;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Abstände sind ganze oder halbe Zeilen (1lh), damit der Satz ruhig bleibt. */
+.spalten > :first-child {
+  margin-top: 0;
+}
+
+.spalten :is(p, ul, ol, blockquote, pre, table, aside) {
+  margin: 0 0 0.5lh;
+}
+
+.spalten :is(h2, h3, h4) {
+  margin: 0.75lh 0 0.35lh;
+  break-after: avoid;
+  break-inside: avoid;
+  hyphens: manual;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.spalten h2 {
+  font: 700 1.32em/1.2 "Playfair Display", serif;
+}
+
+.spalten h3 {
+  font-size: 1.14em;
+}
+
+.spalten h4 {
+  font-size: 1em;
+  font-style: italic;
+}
+
+.spalten :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.spalten li {
+  margin-bottom: 0.15lh;
+}
+
+.spalten li > :is(ul, ol) {
+  margin: 0.15lh 0 0;
+}
+
+.spalten li::marker {
+  color: var(--stempel);
+}
+
+.spalten :is(p, li) {
+  white-space: pre-line;
+}
+
+.spalten .aufgaben {
+  padding-left: 0;
+  list-style: none;
+}
+
+.aufgaben > li::before {
+  content: "☐ ";
+  color: var(--stempel);
+}
+
+.aufgaben > .erledigt::before {
+  content: "☑ ";
+}
+
+.eingerueckt {
+  padding-left: 1.25em;
+}
+
+.spalten blockquote {
+  padding-left: 0.9em;
+  border-left: 2px solid var(--stempel);
+  font-style: italic;
+}
+
+.spalten aside {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.4em 0.8em;
+  border: 1px solid #c9b88f;
+  background: #f3e9cd;
+  break-inside: avoid;
+}
+
+.spalten aside p:last-child {
+  margin: 0;
+}
+
+.spalten cite {
+  font-style: normal;
+  text-decoration: underline dotted #b09a72 1px;
+  text-underline-offset: 3px;
+}
+
+.spalten code,
+.spalten pre {
+  font: 0.82em/1.5 var(--font-mono, ui-monospace, monospace);
+}
+
+.spalten pre {
+  padding: 0.6em 0.8em;
+  background: #f0e7cf;
+  white-space: pre-wrap;
+}
+
+.spalten hr {
+  width: 34%;
+  margin: 0.5lh auto;
+  border: 0;
+  border-top: 1px solid var(--druck-hell);
+}
+
+.spalten table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  line-height: 1.3;
+}
+
+.spalten td {
+  padding: 0.3em 0.45em;
+  border: 1px solid #cdbd97;
+  vertical-align: top;
+}
+
+.spalten .formel {
+  font-style: italic;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.spalten .tafel {
+  padding: 1lh 1em;
+  border: 1px solid #cdbd97;
+  color: var(--druck-hell);
+  font-style: italic;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.unbeschrieben {
+  position: absolute;
+  inset: 0 14%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.unbeschrieben h2 {
+  margin: 0;
+  font: 700 21px/1.2 "Playfair Display", serif;
+}
+
+.unbeschrieben p {
+  margin: 0 0 6px;
+  color: var(--druck-hell);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.blind {
+  position: absolute;
+  inset: 12% 11% auto;
+  display: grid;
+  gap: 13px;
+}
+
+.blind i {
+  height: 9px;
+  border-radius: 2px;
+  background: #e6dcc3;
+  animation: blind 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes blind {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* --- Karteikarte und Formular --- */
+
+.karte {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(84%, 330px);
+  /* Quer gehaltenes Handy: Die Karte braucht mehr Höhe, als da ist. */
+  max-height: calc(100% - 12px);
+  overflow-y: auto;
+  padding: 20px 22px 14px;
+  translate: -50% -50%;
+  background: linear-gradient(#fffdf5, #f6eed9);
+  box-shadow: 0 1px 0 #fff inset, 0 2px 7px #0007;
+  font-size: 16px;
+}
+
+.karte header {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding-bottom: 11px;
+  border-bottom: 3px double #b9a67d;
+}
+
+.karte header strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 700 19px/1.2 "Playfair Display", serif;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.karte header span {
+  color: var(--druck-hell);
+}
+
+.kartenzeile {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+  min-height: 37px;
+  border-bottom: 1px solid #d9ccaa;
+}
+
+.kartenzeile > span,
+.von {
+  color: var(--druck-hell);
+  font-size: 14.5px;
+}
+
+.von {
+  white-space: nowrap;
+}
+
+.kartenzeile > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.karte :is(input, select) {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  color-scheme: light;
+  font-size: 16px;
+}
+
+.karte input[type="number"] {
+  flex: 0 0 66px;
+  appearance: textfield;
+}
+
+/* Kleines Buch: Die Karte braucht fast die ganze Seite, sonst fehlt Platz für das Datum. */
+.vorsatz {
+  container-type: inline-size;
+}
+
+@container (max-width: 285px) {
+  .karte {
+    width: 94%;
+    padding-inline: 14px;
+  }
+
+  .kartenzeile {
+    grid-template-columns: 78px 1fr;
+  }
+}
+
+.karte :is(input, select):hover {
+  background: #b9a67d2e;
+}
+
+.fortschritt {
+  height: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e4d8b8;
+}
+
+.fortschritt i {
+  display: block;
+  height: 100%;
+  background: var(--stempel);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.karte footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 46px;
+  margin-top: 8px;
+}
+
+.kartenmeldung {
+  color: var(--druck-hell);
+  font-size: 14.5px;
+}
+
+.kartenfehler {
+  margin: 0;
+  color: #9b1c16;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.stempel,
+.papierknopf {
+  min-height: 34px;
+  padding: 0 15px;
+  border: 1.5px solid var(--stempel);
+  border-radius: 3px;
+  background: var(--stempel);
+  color: #fff8ea;
+  font: 600 15.5px/1 "EB Garamond", serif;
+  cursor: pointer;
+  transition: scale 0.15s ease-out, background-color 0.15s;
+}
+
+.stempel:hover:enabled {
+  background: #8b2620;
+}
+
+.stempel:active:enabled,
+.papierknopf:active {
+  scale: 0.96;
+}
+
+.stempel:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.papierknopf {
+  border-color: #b9a67d;
+  background: transparent;
+  color: var(--druck);
+}
+
+.papierknopf:hover {
+  background: #b9a67d2e;
+}
+
+.abdruck {
+  padding: 5px 10px;
+  border: 2px solid var(--stempel);
+  border-radius: 4px;
+  color: var(--stempel);
+  font: 500 14px/1 "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -4deg;
+  opacity: 0.82;
+  animation: stempeln 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes stempeln {
+  from {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+
+.katalogkarte {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 14px;
+  padding: 24px 24px 20px;
+  border-radius: 3px;
+  background: linear-gradient(#fffdf5, #f6eed9);
+  box-shadow: 0 18px 44px #000a;
+  font-size: 16px;
+}
+
+.katalogkarte h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  padding-bottom: 10px;
+  border-bottom: 3px double #b9a67d;
+  font: 700 21px/1.2 "Playfair Display", serif;
+}
+
+.katalogkarte label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.katalogkarte label > span {
+  color: var(--druck-hell);
+  font-size: 14px;
+}
+
+.katalogkarte :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #cdbd97;
+  border-radius: 3px;
+  background: #fffef9;
+  color: var(--druck);
+  color-scheme: light;
+  font-size: 16px;
+}
+
+.kopffelder {
+  display: grid;
+  gap: 13px;
+  align-content: start;
+}
+
+/* Quer gehaltenes Handy: alles nebeneinander, damit es in die geringe Höhe passt. */
+.katalogkarte.flach {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 16px 20px;
+}
+
+.flach .kopffelder {
+  grid-template-columns: 1fr 1fr;
+}
+
+.breit {
+  grid-column: 1 / -1;
+}
+
+.knoepfe {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+/* --- Leiste und Registerfahnen --- */
+
+.leiste {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  transform: translateX(-50%);
+  color: #f6ecd6;
+  font: 14px/1 var(--font-sans);
+}
+
+.blaetterer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leiste [role="status"] {
+  min-width: 128px;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.leiste .pille,
+.rund {
+  background: #fff2dc24;
+  color: inherit;
+}
+
+.leiste .pille:hover:enabled,
+.rund:hover:enabled {
+  border-color: transparent;
+  background: #fff2dc42;
+}
+
+.rund {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.rund[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.fahne {
+  position: absolute;
+  width: 26px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 2px 2px 5px #0006;
+  color: #fff6e4;
+  font: 600 14px/30px "EB Garamond", serif;
+  cursor: pointer;
+  animation: fahne 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  transition: translate 0.18s ease-out;
+}
+
+.fahne-links {
+  border-radius: 4px 0 0 4px;
+  box-shadow: -2px 2px 5px #0006;
+}
+
+.fahne:hover,
+.fahne[aria-current] {
+  translate: 4px 0;
+}
+
+.fahne-links:hover,
+.fahne-links[aria-current] {
+  translate: -4px 0;
+}
+
+@keyframes fahne {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+}
+
+/* --- Der Brief --- */
+
+.brief {
+  position: absolute;
+  inset-inline: 20px;
+  max-width: 340px;
+  margin-inline: auto;
+  translate: 0 -50%;
+  perspective: 1200px;
+  transform: rotate(-1.6deg);
+  color: #2b3b63;
+  font: 600 24px/1.18 "Caveat", cursive;
+}
+
+.brief p {
+  margin: 0;
+}
+
+.brief-oben,
+.brief-unten {
+  padding: 24px 28px 18px;
+  box-shadow: 0 12px 30px #0007;
+}
+
+.brief-oben {
+  background: linear-gradient(#fffcee 70%, #efe3bb);
+}
+
+/* Die untere Hälfte klappt hoch. Ihre Rückseite ist leer. */
+.brief-unten {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding-top: 12px;
+  background: linear-gradient(#f6ecca, #fffcee 25%, #f8efcf);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+
+.brief-unten > * {
+  backface-visibility: hidden;
+}
+
+.brief .gruss {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.unterschrift {
+  font-size: 31px;
+  rotate: -3deg;
+}
+
+.brieflink,
+.briefzu {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: 600 23px/1.1 "Caveat", cursive;
+  cursor: pointer;
+}
+
+.brieflink {
+  color: var(--stempel);
+  text-decoration: underline 1.5px;
+  text-underline-offset: 4px;
+}
+
+.briefzu {
+  color: #77715f;
+  font-size: 19px;
+}
+
+/* --- Schmale Bildschirme und Spalten --- */
+
+/* Eine Seite statt zwei. Alles, was man antippt, ist mindestens 44 Pixel hoch. */
+.einzeln .leiste {
+  justify-content: space-between;
+  gap: 6px;
+  width: calc(100% - 16px);
+  max-width: 420px;
+}
+
+.einzeln .blaetterer {
+  gap: 2px;
+}
+
+.einzeln .rund {
+  width: 44px;
+  height: 44px;
+}
+
+.einzeln .leiste .pille {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.einzeln .blaetterer .pille {
+  background: none;
+  padding: 0 6px;
+}
+
+.einzeln .leiste [role="status"] {
+  min-width: 60px;
+}
+
+@media (pointer: coarse) {
+  .werkzeuge input,
+  .pille,
+  .chip {
+    min-height: 42px;
+    border-radius: 21px;
+  }
+
+  /* Unter 16 Pixeln zoomt iOS beim Antippen in das Feld. */
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  .rund {
+    width: 42px;
+    height: 42px;
+  }
+
+  .leiste .pille,
+  .stempel,
+  .papierknopf,
+  .karte :is(input, select),
+  .katalogkarte :is(input, select) {
+    min-height: 42px;
+  }
+
+  .fahne {
+    width: 42px;
+    height: min(42px, var(--abstand));
+    line-height: min(42px, var(--abstand));
+  }
+
+  .fahne-links {
+    margin-left: -16px;
+  }
+}
+
+.winkel {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  border: solid currentColor;
+  border-width: 1.6px 0 0 1.6px;
+  rotate: 45deg;
+  translate: 0 1px;
+}
+
+.daneben {
+  position: absolute;
+  inset: 0;
+}
+
+/* Wächst aus der Seitenzahl nach oben. */
+.verzeichnisplatz {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+}
+
+.verzeichnis {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 6px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 4px;
+  background: linear-gradient(#fffdf5, #f6eed9);
+  box-shadow: 0 10px 34px #000c;
+  transform-origin: 26% 100%;
+  animation: verzeichnis 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes verzeichnis {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+.verzeichnis button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.verzeichnis button + button {
+  border-top: 1px solid #d9ccaa;
+}
+
+.verzeichnis button > :last-child {
+  color: var(--druck-hell);
+}
+
+.verzeichnis [aria-current] {
+  color: var(--stempel);
+  font-weight: 600;
+}
+
+.einzeln .karte {
+  width: min(88%, 350px);
+  padding: 18px 18px 10px;
+}
+
+.einzeln .kartenzeile {
+  grid-template-columns: 82px 1fr;
+}
+
+.einzeln .karte :is(input, select),
+.einzeln .katalogkarte :is(input, select),
+.einzeln .stempel,
+.einzeln .papierknopf {
+  min-height: 44px;
+}
+
+.einzeln .katalogkarte {
+  gap: 11px 12px;
+  max-width: 460px;
+  padding: 16px;
+}
+
+/* Links daneben liegt das kleine Buch, siehe VORSCHAU_B in NeuesBuch.tsx. */
+.einzeln .kopffelder {
+  min-height: 136px;
+  padding-left: 116px;
+}
+
+.einzeln.neu .raum {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.einzeln .knoepfe > button {
+  flex: 1 1 auto;
+  padding-inline: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  header {
+    row-gap: 10px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .werkzeuge {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .werkzeuge input,
+  .pille {
+    min-height: 42px;
+    border-radius: 21px;
+  }
+
+  .werkzeuge input {
+    flex: 1 1 0;
+    width: 0;
+    /* Unter 16 Pixeln zoomt iOS beim Antippen in das Feld. */
+    font-size: 16px;
+  }
+
+  .regal {
+    padding: 10px 7px 0;
+  }
+
+  .chip {
+    flex: none;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 21px;
+  }
+
+  .lang {
+    display: none;
+  }
+}
+
+/* Filter: je Angabe eine Zeile zum Wischen. Mit der Maus brechen die Zeilen um. */
+@media (max-width: 520px) and (pointer: coarse) {
+  .feld {
+    justify-items: stretch;
+    gap: var(--spacing-12);
+  }
+
+  .reihe {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: calc(var(--spacing-12) * -1);
+    padding-right: var(--spacing-12);
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 330px) {
+  .einzeln .leiste {
+    gap: 2px;
+  }
+
+  .einzeln .blaetterer {
+    gap: 0;
+  }
+
+  .einzeln .leiste .pille {
+    padding: 0 9px;
+  }
+
+  .einzeln .blaetterer .pille {
+    padding: 0 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "notion-digitales-buecherregal",
+  "version": "0.3.1",
+  "description": "Notion Custom Block: digitales Bücherregal aus einer Notion-Datenbank",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "ntn workers customblocks dev",
+    "build": "tsc",
+    "build:block": "cd blocks/buecherregal && vite build",
+    "typecheck": "tsc --noEmit && tsc -p blocks/buecherregal/tsconfig.json",
+    "check": "npm run typecheck && npm run build:block"
+  },
+  "dependencies": {
+    "@notionhq/workers": "^0.9.15"
+  },
+  "devDependencies": {
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
+    "@fontsource/josefin-sans": "^6.0.0",
+    "@fontsource/oswald": "^6.0.0",
+    "@fontsource/playfair-display": "^6.0.0",
+    "@fontsource/zilla-slab": "^6.0.0",
+    "@notionhq/custom-blocks": "^0.10.3",
+    "@notionhq/custom-blocks-dev-shell": "^0.8.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}

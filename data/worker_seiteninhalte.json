@@ -1,0 +1,23 @@
+{
+  "type": "worker",
+  "name": "Bücherregal: Seiteninhalte",
+  "schema": {
+    "Buch": {
+      "name": "Buch",
+      "type": "title"
+    },
+    "Seiten-ID": {
+      "name": "Seiten-ID",
+      "type": "rich_text"
+    },
+    "Inhalt": {
+      "name": "Inhalt",
+      "type": "rich_text"
+    },
+    "Übertragen am": {
+      "name": "Übertragen am",
+      "type": "date"
+    }
+  },
+  "rows": []
+}
