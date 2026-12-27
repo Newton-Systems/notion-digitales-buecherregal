@@ -46,7 +46,9 @@ können sich ändern.
    die ganze Seite füllt, nimm **Custom page**.
 2. Kopiere den [Einrichtungs-Prompt](PROMPTS.md#1-einrichten) in den Chat der Notion-KI. Lass den Verweis
    auf den Block stehen, den Notion dort einträgt.
-3. Öffne den fertigen Block und bestätige Notions Frage nach dem Zugriff auf deine Datenbank.
+3. Beantworte die Fragen der KI: ob du schon eine Bücher-Datenbank hast und wohin das Regal soll. Erst danach
+   legt sie etwas an.
+4. Öffne den fertigen Block und bestätige Notions Frage nach dem Zugriff auf deine Datenbank.
 
 Die KI holt den Code aus diesem Repo, legt die Datenbank an oder nutzt deine und verbindet beides. Das
 verbraucht Notion-Credits. Den Block zu benutzen kostet keine.

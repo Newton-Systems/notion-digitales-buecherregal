@@ -1,6 +1,6 @@
 {
   "name": "notion-digitales-buecherregal",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Notion Custom Block: digitales Bücherregal aus einer Notion-Datenbank",
   "license": "MIT",
   "private": true,

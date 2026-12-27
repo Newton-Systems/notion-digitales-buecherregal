@@ -14,6 +14,10 @@ technische Einrichtung nutzen können.
 Meist sollst du den Block **einrichten** oder **an eine vorhandene Datenbank anpassen**. Sprich mit
 der Person in ihrer Sprache und erkläre Fachbegriffe kurz.
 
+Frag vor dem Einrichten, ob es schon eine Bücher-Datenbank gibt und auf welche Seite der Block soll, und warte
+auf die Antwort. Gibt es keine Datenbank, legst du eine neue an. Der Ablauf steht in `PROMPTS.md` unter
+„Einrichten“.
+
 ## Zuerst lesen
 
 Custom Blocks sind in der Beta. Verlass dich nicht auf dein Vorwissen, sondern lies nach
