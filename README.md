@@ -60,7 +60,7 @@ Agent führt dich durch alle Schritte.
 2. Projekt anlegen:
 
    ```bash
-   ntn workers new buecherregal --template https://github.com/newtontemplates/notion-digitales-buecherregal
+   ntn workers new buecherregal --template https://github.com/Newton-Systems/notion-digitales-buecherregal
    cd buecherregal
    npm install
    ```
